@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevPortfolio | Portfolio & Learn HTML</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0F1A;
+    --surface: #131929;
+    --surface2: #1C2540;
+    --accent: #00E5A0;
+    --accent2: #4F8EF7;
+    --accent3: #FF6B6B;
+    --text: #EDF2FF;
+    --text-muted: #7B8AAD;
+    --border: rgba(255,255,255,0.08);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Crimson Pro', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(11,15,26,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--text-muted); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+  /* ─── SECTIONS ─── */
+  section { display: none; padding: 120px 5vw 80px; min-height: 100vh; }
+  section.active { display: block; }
+
+  /* ─── HOME ─── */
+  #home {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  #home.active { display: flex; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1100px;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    border: 1px solid rgba(0,229,160,0.3);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .line2 { color: var(--accent); }
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0B0F1A;
+  }
+  .btn-primary:hover { background: #00ffb3; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .code-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+  }
+  .code-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 40px; right: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .cc-dots { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .cc-dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .cc-dots span:nth-child(1) { background: var(--accent3); }
+  .cc-dots span:nth-child(2) { background: #FFB830; }
+  .cc-dots span:nth-child(3) { background: var(--accent); }
+  .code-block {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+  .code-block .k { color: var(--accent2); }
+  .code-block .s { color: var(--accent); }
+  .code-block .t { color: var(--accent3); }
+  .code-block .c { color: #7B8AAD; font-style: italic; }
+
+  /* ─── STATS ─── */
+  .stats-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── PROJECTS ─── */
+  .section-header {
+    margin-bottom: 3rem;
+  }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .section-desc {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+    max-width: 540px;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card:hover {
+    border-color: rgba(0,229,160,0.35);
+    transform: translateY(-4px);
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top left, rgba(0,229,160,0.04), transparent 60%);
+    pointer-events: none;
+  }
+  .project-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    background: rgba(0,229,160,0.1);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: inline-block;
+    margin-bottom: 1.2rem;
+  }
+  .project-tag.blue { background: rgba(79,142,247,0.12); color: var(--accent2); }
+  .project-tag.red { background: rgba(255,107,107,0.12); color: var(--accent3); }
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.02em;
+  }
+  .project-desc { font-size: 0.98rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .project-links { display: flex; gap: 1rem; }
+  .project-links a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .project-links a::after { content: '→'; }
+  .project-links a:hover { text-decoration: underline; }
+  .project-links a.gh { color: var(--text-muted); }
+
+  /* ─── LEARN ─── */
+  .learn-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 3rem;
+    max-width: 1100px;
+  }
+  .learn-sidebar {
+    position: sticky;
+    top: 90px;
+    align-self: start;
+  }
+  .sidebar-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-links { list-style: none; }
+  .sidebar-links li { margin-bottom: 0.2rem; }
+  .sidebar-links a {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .sidebar-links a:hover, .sidebar-links a.active {
+    color: var(--accent);
+    background: rgba(0,229,160,0.08);
+  }
+
+  .tutorial-content { max-width: 720px; }
+  .tutorial-content h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+  .tutorial-content .meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .tutorial-content .meta span {
+    margin-right: 1.5rem;
+  }
+  .tutorial-step {
+    margin-bottom: 3rem;
+  }
+  .step-number {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .tutorial-step h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .tutorial-step p { color: var(--text-muted); margin-bottom: 1rem; font-size: 1rem; }
+
+  .code-snippet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+  }
+  .snippet-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.2rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .snippet-header span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .snippet-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+  .snippet-body {
+    padding: 1.2rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.9;
+    overflow-x: auto;
+    color: var(--text-muted);
+  }
+  .snippet-body .hl { color: var(--text); }
+  .snippet-body .tag { color: var(--accent2); }
+  .snippet-body .attr { color: var(--accent3); }
+  .snippet-body .val { color: var(--accent); }
+  .snippet-body .com { color: #4A5568; font-style: italic; }
+
+  .faq-block {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .faq-block h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 1rem 1.2rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--accent); }
+  .faq-question .arrow { transition: transform 0.3s; font-size: 0.8rem; }
+  .faq-question.open .arrow { transform: rotate(180deg); }
+  .faq-answer {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    padding: 0 1.2rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .faq-answer.open { padding: 0 1.2rem 1rem; max-height: 300px; }
+
+  /* ─── CONTACT ─── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1000px;
+  }
+  .contact-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .contact-info p { font-size: 1rem; color: var(--text-muted); margin-bottom: 2rem; }
+  .social-links { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .social-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.8rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .social-links a:hover { border-color: rgba(0,229,160,0.3); color: var(--accent); transform: translateX(4px); }
+  .social-icon {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .si-gh { background: rgba(255,255,255,0.1); color: #fff; }
+  .si-li { background: rgba(10,102,194,0.2); color: #4F8EF7; }
+  .si-em { background: rgba(0,229,160,0.12); color: var(--accent); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 120px; }
+  .form-group select option { background: var(--surface); }
+
+  .feedback-widget {
+    margin-top: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .fw-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+  }
+  .star-row { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
+  .star {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--border);
+    transition: color 0.15s;
+    background: none;
+    border: none;
+  }
+  .star.lit, .star:hover { color: #FFB830; }
+  .feedback-msg {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    min-height: 1.2rem;
+  }
+
+  .form-success {
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.25);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    display: none;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── DESIGN GUIDE ─── */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .palette-swatch {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .swatch-color { height: 72px; }
+  .swatch-info { padding: 0.7rem; background: var(--surface); }
+  .swatch-name {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+  .swatch-role {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  .typography-demo { margin: 2rem 0; }
+  .type-row {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+  .type-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .learn-layout { grid-template-columns: 1fr; }
+    .learn-sidebar { display: none; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .palette-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">dev<span>/</span>portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showSection('home')" class="active" id="nav-home">Inicio</a></li>
+    <li><a href="#" onclick="showSection('projects')" id="nav-projects">Proyectos</a></li>
+    <li><a href="#" onclick="showSection('learn')" id="nav-learn">Learn HTML</a></li>
+    <li><a href="#" onclick="showSection('contact')" id="nav-contact">Contacto</a></li>
+    <li><a href="#" onclick="showSection('design')" id="nav-design">Guía Visual</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<section id="home" class="active">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-badge">✦ Disponible para proyectos</span>
+      <h1 class="hero-title">
+        Desarrollo<br>
+        <span class="line2">web moderno</span><br>
+        y educación.
+      </h1>
+      <p class="hero-desc">Desarrollador full-stack apasionado por crear experiencias digitales limpias y enseñar programación desde cero.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#" onclick="showSection('projects')">Ver proyectos</a>
+        <a class="btn btn-ghost" href="#" onclick="showSection('learn')">Aprender HTML</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Proyectos</span></div>
+        <div class="stat"><span class="stat-num">5k+</span><span class="stat-label">Estudiantes</span></div>
+        <div class="stat"><span class="stat-num">3y</span><span class="stat-label">Experiencia</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-card">
+        <div class="cc-dots"><span></span><span></span><span></span></div>
+        <div class="code-block">
+<span class="c">// mi primer sitio web</span><br>
+<span class="k">&lt;!DOCTYPE</span> <span class="t">html</span><span class="k">&gt;</span><br>
+<span class="k">&lt;html</span> <span class="s">lang</span>=<span class="s">"es"</span><span class="k">&gt;</span><br>
+<span class="k">&lt;head&gt;</span><br>
+&nbsp;&nbsp;<span class="k">&lt;title&gt;</span><span>Mi Portfolio</span><span class="k">&lt;/title&gt;</span><br>
+<span class="k">&lt;/head&gt;</span><br>
+<span class="k">&lt;body&gt;</span><br>
+&nbsp;&nbsp;<span class="k">&lt;h1&gt;</span><span>¡Hola, mundo!</span><span class="k">&lt;/h1&gt;</span><br>
+&nbsp;&nbsp;<span class="k">&lt;p&gt;</span>Bienvenido a mi sitio.<span class="k">&lt;/p&gt;</span><br>
+<span class="k">&lt;/body&gt;</span><br>
+<span class="k">&lt;/html&gt;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-tag">// trabajos seleccionados</span>
+    <h2 class="section-title">Proyectos<br>destacados.</h2>
+    <p class="section-desc">Una selección de proyectos reales que demuestran mis habilidades en diseño y desarrollo.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <span class="project-tag">React · Node.js</span>
+      <h3 class="project-title">TaskFlow Dashboard</h3>
+      <p class="project-desc">Aplicación de gestión de tareas con autenticación, filtros en tiempo real y visualización de productividad semanal.</p>
+      <div class="project-links">
+        <a href="#">Demo en vivo</a>
+        <a href="#" class="gh">GitHub</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <span class="project-tag blue">Python · FastAPI</span>
+      <h3 class="project-title">DataPulse API</h3>
+      <p class="project-desc">API REST para análisis de métricas con endpoints documentados en OpenAPI, caché Redis y pruebas automatizadas.</p>
+      <div class="project-links">
+        <a href="#">Documentación</a>
+        <a href="#" class="gh">GitHub</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <span class="project-tag red">HTML · CSS · JS</span>
+      <h3 class="project-title">Portfolio Template Kit</h3>
+      <p class="project-desc">Kit de 8 plantillas de portfolio para desarrolladores junior. Sin frameworks, puro HTML/CSS/JS bien estructurado.</p>
+      <div class="project-links">
+        <a href="#">Descargar</a>
+        <a href="#" class="gh">GitHub</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <span class="project-tag">Vue.js · Supabase</span>
+      <h3 class="project-title">CodeLearn Platform</h3>
+      <p class="project-desc">Plataforma de aprendizaje interactivo con editor de código en el navegador, retos progresivos y seguimiento del progreso.</p>
+      <div class="project-links">
+        <a href="#">Demo en vivo</a>
+        <a href="#" class="gh">GitHub</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <span class="project-tag blue">Next.js · Prisma</span>
+      <h3 class="project-title">BlogCMS Pro</h3>
+      <p class="project-desc">CMS headless con editor Markdown, previsualización en tiempo real, SEO automático y exportación a múltiples formatos.</p>
+      <div class="project-links">
+        <a href="#">Demo en vivo</a>
+        <a href="#" class="gh">GitHub</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <span class="project-tag red">Svelte · D3.js</span>
+      <h3 class="project-title">VizStats</h3>
+      <p class="project-desc">Herramienta de visualización de datos interactiva con gráficas personalizables, exportación a SVG/PNG y modo oscuro.</p>
+      <div class="project-links">
+        <a href="#">Ver app</a>
+        <a href="#" class="gh">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LEARN HTML ═══════════ -->
+<section id="learn">
+  <div class="learn-layout">
+    <aside class="learn-sidebar">
+      <div class="sidebar-label">Tutorial</div>
+      <ul class="sidebar-links">
+        <li><a href="#" class="active" onclick="scrollToStep('intro')">Introducción</a></li>
+        <li><a href="#" onclick="scrollToStep('step1')">Paso 1 — Editor de texto</a></li>
+        <li><a href="#" onclick="scrollToStep('step2')">Paso 2 — Escribir HTML</a></li>
+        <li><a href="#" onclick="scrollToStep('step3')">Paso 3 — Ver en navegador</a></li>
+        <li><a href="#" onclick="scrollToStep('faq')">PQR / Solución de errores</a></li>
+      </ul>
+    </aside>
+    <article class="tutorial-content">
+      <div id="intro">
+        <h2 class="reveal">Tu Primer Sitio Web: Crea un Archivo HTML en 3 Pasos</h2>
+        <p class="meta reveal">
+          <span>⏱ Tiempo estimado: 15 min</span>
+          <span>📚 Nivel: Principiante total</span>
+          <span>🛠 Sin instalaciones previas</span>
+        </p>
+        <p class="reveal" style="color:var(--text-muted); margin-bottom:1.5rem;">Este tutorial fue escrito desde cero para personas que nunca han visto código en su vida. No necesitas saber nada de programación para empezar. Solo necesitas una computadora, tu editor de texto ya instalado y 15 minutos de atención.</p>
+        <p class="reveal" style="color:var(--text-muted); margin-bottom:2rem;">Al terminar, tendrás una página web real que se abre en tu navegador, creada enteramente por ti. ¡Comencemos!</p>
+      </div>
+
+      <!-- PASO 1 -->
+      <div class="tutorial-step reveal" id="step1">
+        <span class="step-number">// paso 01</span>
+        <h3>Abre tu editor de texto</h3>
+        <p>Un editor de texto es el programa donde vas a escribir tu código HTML. No uses Word ni Google Docs — estos programas agregan formato invisible que rompe el código.</p>
+        <p>Usa uno de estos editores gratuitos según tu sistema operativo:</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>Opciones recomendadas</span></div>
+          <div class="snippet-body">
+            <span class="hl">Windows:</span>  Bloc de notas (ya instalado) o Notepad++<br>
+            <span class="hl">Mac:</span>      TextEdit (cambiar a modo texto plano)<br>
+            <span class="hl">Linux:</span>    Gedit, Kate o cualquier editor de texto<br><br>
+            <span class="com">// Recomendado para todos: Visual Studio Code (gratis)</span><br>
+            <span class="com">// https://code.visualstudio.com</span>
+          </div>
+        </div>
+        <p>Una vez abierto el editor, verás una pantalla en blanco. ¡Perfecto! Es exactamente donde empieza todo sitio web del mundo.</p>
+      </div>
+
+      <!-- PASO 2 -->
+      <div class="tutorial-step reveal" id="step2">
+        <span class="step-number">// paso 02</span>
+        <h3>Escribe las etiquetas HTML básicas</h3>
+        <p>HTML funciona con <strong style="color:var(--text)">etiquetas</strong>: palabras entre símbolos <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent2)">&lt; &gt;</code> que le dicen al navegador qué es cada cosa. Copia exactamente el siguiente código en tu editor:</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>mi_sitio.html</span></div>
+          <div class="snippet-body">
+<span class="tag">&lt;!DOCTYPE html&gt;</span>  <span class="com">← le dice al navegador que esto es HTML5</span><br>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"es"</span><span class="tag">&gt;</span>      <span class="com">← inicio del documento</span><br>
+<br>
+<span class="tag">&lt;head&gt;</span>                <span class="com">← información del sitio (invisible)</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>Mi primer sitio<span class="tag">&lt;/title&gt;</span>  <span class="com">← aparece en la pestaña del navegador</span><br>
+<span class="tag">&lt;/head&gt;</span><br>
+<br>
+<span class="tag">&lt;body&gt;</span>                <span class="com">← todo lo visible va aquí</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>¡Hola, mundo!<span class="tag">&lt;/h1&gt;</span>      <span class="com">← título principal (el más grande)</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span>Soy mi primera página web creada desde cero.<span class="tag">&lt;/p&gt;</span><br>
+<span class="tag">&lt;/body&gt;</span><br>
+<br>
+<span class="tag">&lt;/html&gt;</span>              <span class="com">← cierre del documento</span>
+          </div>
+        </div>
+        <p>Nota importante: cada etiqueta que abres debe cerrarse. Si escribes <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent2)">&lt;h1&gt;</code> debes cerrar con <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent2)">&lt;/h1&gt;</code> (nota la barra <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent3)">/</code> al inicio). Esto es la regla más importante del HTML.</p>
+        <p>Una vez escrito el código, ve a <strong style="color:var(--text)">Archivo → Guardar como</strong> y guarda el archivo con el nombre <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent)">mi_sitio.html</code>. Asegúrate de que la extensión sea <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent)">.html</code> y no <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent3)">.txt</code>.</p>
+      </div>
+
+      <!-- PASO 3 -->
+      <div class="tutorial-step reveal" id="step3">
+        <span class="step-number">// paso 03</span>
+        <h3>Abre el archivo en tu navegador</h3>
+        <p>Ya tienes tu archivo guardado. Ahora es momento de verlo funcionar como una página web real.</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>Cómo abrir tu archivo</span></div>
+          <div class="snippet-body">
+<span class="hl">Método 1 — Doble clic:</span><br>
+&nbsp;&nbsp;Busca el archivo <span class="val">mi_sitio.html</span> en tu carpeta<br>
+&nbsp;&nbsp;Haz doble clic → se abre en tu navegador predeterminado<br>
+<br>
+<span class="hl">Método 2 — Arrastrar:</span><br>
+&nbsp;&nbsp;Abre tu navegador (Chrome, Firefox, Edge...)<br>
+&nbsp;&nbsp;Arrastra el archivo <span class="val">mi_sitio.html</span> a la ventana del navegador<br>
+<br>
+<span class="hl">Método 3 — Menú del navegador:</span><br>
+&nbsp;&nbsp;Ctrl + O (Windows/Linux) o Cmd + O (Mac)<br>
+&nbsp;&nbsp;Busca y selecciona tu archivo <span class="val">mi_sitio.html</span>
+          </div>
+        </div>
+        <p>Si todo salió bien, verás en el navegador un título grande que dice <strong style="color:var(--accent)">"¡Hola, mundo!"</strong> y debajo un párrafo de texto. La pestaña mostrará "Mi primer sitio".</p>
+        <p>¡Felicitaciones! Acabas de crear tu primer sitio web. A partir de aquí puedes modificar el texto, agregar más etiquetas y personalizarlo como quieras. Cada vez que guardes el archivo y actualices el navegador (F5), verás los cambios.</p>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-block reveal" id="faq">
+        <h3>⚠ PQR — Solución de problemas frecuentes</h3>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            El archivo se abre como texto plano, no como página web
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            Esto pasa cuando el archivo se guardó con extensión <code style="font-family:var(--font-mono)">.txt</code> en lugar de <code style="font-family:var(--font-mono)">.html</code>. Ve a tu editor, selecciona "Guardar como" y asegúrate de escribir exactamente <code style="font-family:var(--font-mono)">mi_sitio.html</code>. En el Bloc de Notas de Windows, cambia "Tipo" a "Todos los archivos" antes de guardar.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Cambié el texto pero el navegador no muestra los cambios
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            Debes seguir dos pasos en orden: primero guarda el archivo en el editor (Ctrl+S o Cmd+S), y luego recarga el navegador (F5 o Ctrl+R). Si sigues sin ver cambios, cierra la pestaña del navegador y vuelve a abrir el archivo desde cero.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Los acentos y la "ñ" se ven como caracteres raros
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            El navegador no sabe en qué idioma está el texto. Agrega esta etiqueta dentro de <code style="font-family:var(--font-mono)">&lt;head&gt;</code>: <code style="font-family:var(--font-mono)">&lt;meta charset="UTF-8"&gt;</code>. Esto le dice al navegador que use el alfabeto español correctamente.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            El título no aparece en la pestaña del navegador
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            Verifica que la etiqueta <code style="font-family:var(--font-mono)">&lt;title&gt;</code> esté dentro de <code style="font-family:var(--font-mono)">&lt;head&gt;</code> y que tenga su cierre <code style="font-family:var(--font-mono)">&lt;/title&gt;</code>. El contenido de <code style="font-family:var(--font-mono)">&lt;head&gt;</code> nunca aparece en el cuerpo de la página, solo en la pestaña y en los motores de búsqueda.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            El navegador abre el archivo pero muestra las etiquetas visibles
+            <span class="arrow">▼</span>
+          </button>
+          <div class="faq-answer">
+            Si ves el texto literal <code style="font-family:var(--font-mono)">&lt;h1&gt;Hola&lt;/h1&gt;</code> en la página, significa que el archivo fue interpretado como texto plano. Confirma que la extensión del archivo termina en <code style="font-family:var(--font-mono)">.html</code> y que el navegador no lo está abriendo desde un editor de texto embebido.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-tag">// hablemos</span>
+    <h2 class="section-title">Ponte en<br>contacto.</h2>
+    <p class="section-desc">¿Tienes un proyecto en mente? ¿Una pregunta sobre el tutorial? Escríbeme por cualquiera de estos canales.</p>
+  </div>
+  <div class="contact-layout">
+    <div>
+      <div class="contact-info reveal">
+        <h3>Canales de comunicación</h3>
+        <p>Respondo dentro de las 24 horas en días hábiles. Para proyectos urgentes, el correo electrónico es el canal más rápido.</p>
+        <ul class="social-links">
+          <li>
+            <a href="https://github.com" target="_blank">
+              <span class="social-icon si-gh">GH</span>
+              GitHub — Código abierto y proyectos
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com" target="_blank">
+              <span class="social-icon si-li">in</span>
+              LinkedIn — Perfil profesional
+            </a>
+          </li>
+          <li>
+            <a href="mailto:hola@portfolio.dev">
+              <span class="social-icon si-em">@</span>
+              hola@portfolio.dev — Email directo
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="feedback-widget reveal" style="margin-top:2rem;">
+        <p class="fw-title">¿Qué tan útil fue el tutorial?</p>
+        <div class="star-row" id="stars">
+          <button class="star" onclick="rateStar(1)">★</button>
+          <button class="star" onclick="rateStar(2)">★</button>
+          <button class="star" onclick="rateStar(3)">★</button>
+          <button class="star" onclick="rateStar(4)">★</button>
+          <button class="star" onclick="rateStar(5)">★</button>
+        </div>
+        <p class="feedback-msg" id="feedback-msg"></p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form" id="contact-form">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Ej: María Gómez" id="f-name">
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="tu@correo.com" id="f-email">
+        </div>
+        <div class="form-group">
+          <label>Motivo de contacto</label>
+          <select id="f-subject">
+            <option value="">Selecciona una opción...</option>
+            <option>Propuesta de proyecto</option>
+            <option>Consulta sobre el tutorial</option>
+            <option>Colaboración</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Cuéntame sobre tu proyecto o duda..." id="f-msg"></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="sendForm()" style="align-self:flex-start">Enviar mensaje</button>
+        <div class="form-success" id="form-success">
+          ✓ Mensaje recibido. Te responderé pronto.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DESIGN GUIDE ═══════════ -->
+<section id="design">
+  <div class="section-header reveal">
+    <span class="section-tag">// propuesta visual</span>
+    <h2 class="section-title">Guía de diseño<br>del sitio.</h2>
+    <p class="section-desc">Documentación completa de la paleta de colores, tipografías y decisiones de diseño que conforman este portfolio.</p>
+  </div>
+
+  <div class="reveal">
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;letter-spacing:-0.02em;">1. Paleta de Colores</h3>
+    <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1.5rem;">5 colores cuidadosamente seleccionados para un portfolio tech moderno con tema oscuro. El fondo oscuro reduce la fatiga visual y destaca los elementos de código.</p>
+    <div class="palette-grid">
+      <div class="palette-swatch">
+        <div class="swatch-color" style="background:#0B0F1A;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Midnight</div>
+          <div class="swatch-hex">#0B0F1A</div>
+          <div class="swatch-role">Fondo principal</div>
+        </div>
+      </div>
+      <div class="palette-swatch">
+        <div class="swatch-color" style="background:#131929;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Navy Surface</div>
+          <div class="swatch-hex">#131929</div>
+          <div class="swatch-role">Tarjetas / superficies</div>
+        </div>
+      </div>
+      <div class="palette-swatch">
+        <div class="swatch-color" style="background:#00E5A0;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Electric Mint</div>
+          <div class="swatch-hex">#00E5A0</div>
+          <div class="swatch-role">Acento primario / CTA</div>
+        </div>
+      </div>
+      <div class="palette-swatch">
+        <div class="swatch-color" style="background:#4F8EF7;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Sky Blue</div>
+          <div class="swatch-hex">#4F8EF7</div>
+          <div class="swatch-role">Acento secundario</div>
+        </div>
+      </div>
+      <div class="palette-swatch">
+        <div class="swatch-color" style="background:#EDF2FF;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Frost</div>
+          <div class="swatch-hex">#EDF2FF</div>
+          <div class="swatch-role">Texto principal</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin:2.5rem 0 0.5rem;letter-spacing:-0.02em;">2. Tipografía</h3>
+    <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1.5rem;">Tres fuentes con roles distintos para máxima legibilidad y personalidad visual.</p>
+    <div class="typography-demo">
+      <div class="type-row">
+        <div class="type-label">Display / Headings — Syne 800</div>
+        <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Desarrollador Full-Stack</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">Elegida por su geometría moderna y peso visual fuerte. Perfecta para títulos de impacto.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">Body / Prose — Crimson Pro 400</div>
+        <div style="font-family:var(--font-body);font-size:1.15rem;">Aprender a programar es una de las habilidades más valiosas del siglo XXI. Con paciencia y práctica, cualquier persona puede crear su primer sitio web desde cero.</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">Fuente serif clásica que aporta calidez y elegancia al contenido educativo largo.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">Code / Labels — JetBrains Mono 400</div>
+        <div style="font-family:var(--font-mono);font-size:0.9rem;color:var(--accent);">&lt;html&gt; &lt;body&gt; &lt;h1&gt; &lt;p&gt; &lt;/p&gt; &lt;/h1&gt; &lt;/body&gt; &lt;/html&gt;</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">Diseñada específicamente para código. Cada caracter es perfectamente distinguible.</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin:2.5rem 0 0.5rem;letter-spacing:-0.02em;">3. Estructura de Navegación</h3>
+    <div class="code-snippet">
+      <div class="snippet-header"><div class="snippet-dot"></div><span>Secciones del sitio</span></div>
+      <div class="snippet-body">
+<span class="hl">Inicio</span>      → Hero con propuesta de valor, código animado y estadísticas<br>
+<span class="hl">Proyectos</span>   → Grid de 6 proyectos reales con tecnologías y enlaces<br>
+<span class="hl">Learn HTML</span>  → Tutorial original "Tu Primer Sitio Web" + FAQ/PQR<br>
+<span class="hl">Contacto</span>    → Formulario + GitHub/LinkedIn/Email + widget de calificación<br>
+<span class="hl">Guía Visual</span> → Esta sección: paleta, tipografía y decisiones de diseño
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin:2.5rem 0 0.5rem;letter-spacing:-0.02em;">4. Canales de Comunicación</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:1rem;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em;">Canal 01</div>
+        <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Formulario de contacto</div>
+        <div style="font-size:0.9rem;color:var(--text-muted);">Captura nombre, correo, motivo y mensaje. Validación en el cliente. Simulación de envío con confirmación visual. Ideal para consultas detalladas.</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent2);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em;">Canal 02</div>
+        <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Redes profesionales</div>
+        <div style="font-size:0.9rem;color:var(--text-muted);">GitHub para explorar código real, LinkedIn para contexto profesional y email directo para respuesta rápida. Cada enlace abre en pestaña nueva.</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent3);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em;">Canal 03</div>
+        <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Widget de satisfacción</div>
+        <div style="font-size:0.9rem;color:var(--text-muted);">Calificación de 1 a 5 estrellas del tutorial HTML. Respuesta inmediata con mensaje personalizado. Sin formulario ni registro requerido.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ─── Navegación ───
+  function showSection(id) {
+    document.querySelectorAll('section').forEach(s => {
+      s.classList.remove('active');
+      s.style.display = 'none';
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+    const sec = document.getElementById(id);
+    sec.style.display = (id === 'home') ? 'flex' : 'block';
+    sec.classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo({ top: 0 });
+    setTimeout(triggerReveal, 80);
+    return false;
+  }
+
+  // ─── Scroll reveal ───
+  function triggerReveal() {
+    document.querySelectorAll('.reveal').forEach(el => {
+      const section = el.closest('section');
+      if (section && section.classList.contains('active')) {
+        setTimeout(() => el.classList.add('visible'), 50);
+      }
+    });
+  }
+
+  // Staggered reveal on home load
+  document.querySelectorAll('#home .reveal, #home .hero-grid > *').forEach((el, i) => {
+    el.style.animationDelay = (i * 0.1) + 's';
+  });
+  setTimeout(triggerReveal, 100);
+
+  // ─── FAQ ───
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-question').forEach(b => b.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  // ─── Stars ───
+  const msgs = ['', 'Gracias por tu honestidad.', 'Seguiré mejorando.', '¡Eso ayuda mucho!', '¡Me alegra que te haya servido!', '¡Increíble, muchas gracias! 🎉'];
+  function rateStar(n) {
+    const stars = document.querySelectorAll('.star');
+    stars.forEach((s, i) => s.classList.toggle('lit', i < n));
+    document.getElementById('feedback-msg').textContent = msgs[n];
+  }
+
+  // ─── Form ───
+  function sendForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg = document.getElementById('f-msg').value.trim();
+    if (!name || !email || !msg) {
+      alert('Por favor completa los campos requeridos: nombre, correo y mensaje.');
+      return;
+    }
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-email').value = '';
+    document.getElementById('f-msg').value = '';
+    document.getElementById('f-subject').value = '';
+    setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 5000);
+  }
+
+  function scrollToStep(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return false;
+  }
+
+  // Apply initial reveal
+  triggerReveal();
+</script>
+</body>
+</html>
