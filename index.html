@@ -3,636 +3,389 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevPortfolio | Portfolio & Learn HTML</title>
+<title>DevPortfolio | Portfolio & Cursos</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0B0F1A;
-    --surface: #131929;
-    --surface2: #1C2540;
-    --accent: #00E5A0;
-    --accent2: #4F8EF7;
-    --accent3: #FF6B6B;
-    --text: #EDF2FF;
-    --text-muted: #7B8AAD;
+    --bg: #0B0F1A; --surface: #131929; --surface2: #1C2540;
+    --accent: #00E5A0; --accent2: #4F8EF7; --accent3: #FF6B6B;
+    --text: #EDF2FF; --text-muted: #7B8AAD;
     --border: rgba(255,255,255,0.08);
     --font-display: 'Syne', sans-serif;
     --font-body: 'Crimson Pro', serif;
     --font-mono: 'JetBrains Mono', monospace;
   }
-
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 18px; line-height: 1.7; overflow-x: hidden; }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 18px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; width: 100%; z-index: 100;
-    background: rgba(11,15,26,0.85);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 5vw;
-    height: 64px;
-  }
-  .nav-logo {
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    color: var(--accent);
-    letter-spacing: -0.02em;
-  }
+  /* ── NAV ── */
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(11,15,26,0.88); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; height: 64px; }
+  .nav-logo { font-family: var(--font-mono); font-size: 1rem; color: var(--accent); letter-spacing: -0.02em; }
   .nav-logo span { color: var(--text-muted); }
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a {
-    font-family: var(--font-display);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
   .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
-  /* ─── SECTIONS ─── */
+  /* ── SECTIONS ── */
   section { display: none; padding: 120px 5vw 80px; min-height: 100vh; }
   section.active { display: block; }
-
-  /* ─── HOME ─── */
-  #home {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
-  }
+  #home { display: none; align-items: center; justify-content: center; flex-direction: column; position: relative; overflow: hidden; }
   #home.active { display: flex; }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    max-width: 1100px;
-    width: 100%;
-  }
-  .hero-badge {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--accent);
-    border: 1px solid rgba(0,229,160,0.3);
-    padding: 0.3rem 0.8rem;
-    border-radius: 20px;
-    margin-bottom: 1.5rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .hero-title {
-    font-family: var(--font-display);
-    font-size: clamp(2.8rem, 5vw, 4.2rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    margin-bottom: 1.5rem;
-  }
-  .hero-title .line2 { color: var(--accent); }
-  .hero-desc {
-    font-size: 1.15rem;
-    color: var(--text-muted);
-    margin-bottom: 2.5rem;
-    max-width: 480px;
-  }
-  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn {
-    font-family: var(--font-display);
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 0.85rem 2rem;
-    border-radius: 4px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s;
-    border: none;
-    display: inline-block;
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: #0B0F1A;
-  }
-  .btn-primary:hover { background: #00ffb3; transform: translateY(-2px); }
-  .btn-ghost {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-  .hero-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .code-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    width: 100%;
-    max-width: 420px;
-    position: relative;
-  }
-  .code-card::before {
-    content: '';
-    position: absolute;
-    top: -1px; left: 40px; right: 40px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  }
+  /* ── HERO ── */
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; width: 100%; }
+  .hero-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); border: 1px solid rgba(0,229,160,0.3); padding: 0.3rem 0.8rem; border-radius: 20px; margin-bottom: 1.5rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .hero-title { font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  .hero-title .line2 { color: var(--accent); }
+  .hero-desc { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 480px; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.85rem 2rem; border-radius: 4px; cursor: pointer; text-decoration: none; transition: all 0.2s; border: none; display: inline-block; }
+  .btn-primary { background: var(--accent); color: #0B0F1A; }
+  .btn-primary:hover { background: #00ffb3; transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-visual { display: flex; align-items: center; justify-content: center; }
+  .code-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; width: 100%; max-width: 420px; position: relative; }
+  .code-card::before { content: ''; position: absolute; top: -1px; left: 40px; right: 40px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
   .cc-dots { display: flex; gap: 6px; margin-bottom: 1rem; }
-  .cc-dots span {
-    width: 10px; height: 10px; border-radius: 50%;
-  }
+  .cc-dots span { width: 10px; height: 10px; border-radius: 50%; }
   .cc-dots span:nth-child(1) { background: var(--accent3); }
   .cc-dots span:nth-child(2) { background: #FFB830; }
   .cc-dots span:nth-child(3) { background: var(--accent); }
-  .code-block {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    line-height: 1.8;
-    color: var(--text-muted);
-  }
-  .code-block .k { color: var(--accent2); }
-  .code-block .s { color: var(--accent); }
-  .code-block .t { color: var(--accent3); }
-  .code-block .c { color: #7B8AAD; font-style: italic; }
-
-  /* ─── STATS ─── */
-  .stats-row {
-    display: flex;
-    gap: 2rem;
-    margin-top: 3rem;
-    padding-top: 3rem;
-    border-top: 1px solid var(--border);
-  }
+  .code-block { font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.8; color: var(--text-muted); }
+  .code-block .k { color: var(--accent2); } .code-block .s { color: var(--accent); } .code-block .t { color: var(--accent3); } .code-block .c { color: #7B8AAD; font-style: italic; }
+  .stats-row { display: flex; gap: 2rem; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--border); }
   .stat { text-align: center; }
-  .stat-num {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--accent);
-    line-height: 1;
-    display: block;
-  }
-  .stat-label {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
+  .stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1; display: block; }
+  .stat-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
 
-  /* ─── PROJECTS ─── */
-  .section-header {
-    margin-bottom: 3rem;
-  }
-  .section-tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--accent);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 0.8rem;
-    display: block;
-  }
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-  }
-  .section-desc {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin-top: 0.8rem;
-    max-width: 540px;
-  }
+  /* ── SECTION HEADER ── */
+  .section-header { margin-bottom: 3rem; }
+  .section-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.8rem; display: block; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .section-desc { font-size: 1.1rem; color: var(--text-muted); margin-top: 0.8rem; max-width: 540px; }
 
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
+  /* ══════════════════════════════════════
+     PROJECTS — Rediseñadas sin links
+  ══════════════════════════════════════ */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.8rem; }
+
   .project-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2rem;
-    transition: border-color 0.25s, transform 0.25s;
+    border-radius: 16px;
+    padding: 0;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
   .project-card:hover {
-    border-color: rgba(0,229,160,0.35);
-    transform: translateY(-4px);
+    border-color: rgba(0,229,160,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
   }
-  .project-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at top left, rgba(0,229,160,0.04), transparent 60%);
-    pointer-events: none;
-  }
-  .project-tag {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-    background: rgba(0,229,160,0.1);
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    display: inline-block;
-    margin-bottom: 1.2rem;
-  }
-  .project-tag.blue { background: rgba(79,142,247,0.12); color: var(--accent2); }
-  .project-tag.red { background: rgba(255,107,107,0.12); color: var(--accent3); }
-  .project-title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 0.8rem;
-    letter-spacing: -0.02em;
-  }
-  .project-desc { font-size: 0.98rem; color: var(--text-muted); margin-bottom: 1.5rem; }
-  .project-links { display: flex; gap: 1rem; }
-  .project-links a {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-    text-decoration: none;
-    display: flex; align-items: center; gap: 0.4rem;
-  }
-  .project-links a::after { content: '→'; }
-  .project-links a:hover { text-decoration: underline; }
-  .project-links a.gh { color: var(--text-muted); }
 
-  /* ─── LEARN ─── */
-  .learn-layout {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 3rem;
-    max-width: 1100px;
+  /* Franja superior de color */
+  .project-banner {
+    height: 5px;
+    width: 100%;
+    background: var(--accent);
   }
-  .learn-sidebar {
-    position: sticky;
-    top: 90px;
-    align-self: start;
+  .project-banner.blue  { background: var(--accent2); }
+  .project-banner.red   { background: var(--accent3); }
+  .project-banner.amber { background: #FFB830; }
+
+  .project-inner { padding: 1.8rem 2rem 2rem; display: flex; flex-direction: column; flex: 1; }
+
+  /* Icono + stack badge */
+  .project-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.4rem; }
+  .project-icon-wrap {
+    width: 52px; height: 52px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.15);
+    font-size: 1.5rem; flex-shrink: 0;
   }
-  .sidebar-label {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
+  .project-icon-wrap.blue  { background: rgba(79,142,247,0.1);  border-color: rgba(79,142,247,0.2); }
+  .project-icon-wrap.red   { background: rgba(255,107,107,0.1); border-color: rgba(255,107,107,0.2); }
+  .project-icon-wrap.amber { background: rgba(255,184,48,0.1);  border-color: rgba(255,184,48,0.2); }
+
+  .project-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; }
+  .stack-pill {
+    font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 20px;
+    background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border);
   }
+
+  .project-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.7rem; }
+  .project-desc { font-size: 0.97rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.5rem; flex: 1; }
+
+  /* Features list */
+  .project-features { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin-top: auto; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+  .project-features li {
+    font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
+    display: flex; align-items: center; gap: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .project-features li::before {
+    content: '▸'; color: var(--accent); font-size: 0.6rem; flex-shrink: 0;
+  }
+  .project-features li.blue-dot::before  { color: var(--accent2); }
+  .project-features li.red-dot::before   { color: var(--accent3); }
+  .project-features li.amber-dot::before { color: #FFB830; }
+
+  /* ══════════════════════════════════════
+     LEARN — Cursos HTML / CSS / JS
+  ══════════════════════════════════════ */
+  .learn-wrapper { max-width: 1180px; }
+
+  /* Selector de curso */
+  .course-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 3rem; }
+  .course-tab {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.4rem 1.6rem; cursor: pointer; transition: all 0.25s;
+    display: flex; flex-direction: column; gap: 0.6rem; text-align: left;
+    position: relative; overflow: hidden;
+  }
+  .course-tab::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: transparent; transition: background 0.25s;
+  }
+  .course-tab:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+  .course-tab.active { border-color: rgba(0,229,160,0.35); background: rgba(0,229,160,0.04); }
+  .course-tab.active::after { background: var(--accent); }
+  .course-tab.css-tab.active { border-color: rgba(79,142,247,0.35); background: rgba(79,142,247,0.04); }
+  .course-tab.css-tab.active::after { background: var(--accent2); }
+  .course-tab.js-tab.active { border-color: rgba(255,184,48,0.35); background: rgba(255,184,48,0.04); }
+  .course-tab.js-tab.active::after { background: #FFB830; }
+
+  .ctab-icon { font-size: 1.6rem; }
+  .ctab-label { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; }
+  .ctab-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
+  .ctab-title.html-color { color: var(--accent); }
+  .ctab-title.css-color  { color: var(--accent2); }
+  .ctab-title.js-color   { color: #FFB830; }
+  .ctab-meta { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); display: flex; gap: 0.8rem; }
+  .ctab-badge { font-family: var(--font-mono); font-size: 0.6rem; padding: 0.2rem 0.6rem; border-radius: 20px; background: rgba(0,229,160,0.1); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; align-self: flex-start; }
+  .ctab-badge.css-b { background: rgba(79,142,247,0.1); color: var(--accent2); }
+  .ctab-badge.js-b  { background: rgba(255,184,48,0.1); color: #FFB830; }
+
+  /* Layout del curso */
+  .learn-layout { display: grid; grid-template-columns: 260px 1fr; gap: 3rem; }
+  .learn-sidebar { position: sticky; top: 90px; align-self: start; }
+
+  /* Progreso visual */
+  .sidebar-progress { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.4rem; margin-bottom: 1.5rem; }
+  .prog-title { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.8rem; }
+  .prog-bar-wrap { background: var(--surface2); border-radius: 8px; height: 6px; overflow: hidden; margin-bottom: 0.5rem; }
+  .prog-bar { height: 100%; border-radius: 8px; background: var(--accent); width: 0%; transition: width 0.5s ease; }
+  .prog-bar.css-bar { background: var(--accent2); }
+  .prog-bar.js-bar  { background: #FFB830; }
+  .prog-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+  .prog-label strong { color: var(--accent); }
+  .prog-label.css-prog strong { color: var(--accent2); }
+  .prog-label.js-prog  strong { color: #FFB830; }
+
+  /* Módulos del sidebar */
+  .sidebar-module { margin-bottom: 1.2rem; }
+  .sidebar-module-label { font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; padding: 0.3rem 0.75rem; margin-bottom: 0.3rem; display: block; }
   .sidebar-links { list-style: none; }
-  .sidebar-links li { margin-bottom: 0.2rem; }
+  .sidebar-links li { margin-bottom: 0.15rem; }
   .sidebar-links a {
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-decoration: none;
-    display: block;
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
-    transition: all 0.2s;
+    font-family: var(--font-display); font-size: 0.83rem; font-weight: 600;
+    color: var(--text-muted); text-decoration: none; display: flex; align-items: center;
+    gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 8px; transition: all 0.2s;
   }
-  .sidebar-links a:hover, .sidebar-links a.active {
-    color: var(--accent);
-    background: rgba(0,229,160,0.08);
+  .sidebar-links a .step-num {
+    font-family: var(--font-mono); font-size: 0.6rem; width: 18px; height: 18px;
+    border-radius: 50%; border: 1px solid var(--border); display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0; color: var(--text-muted);
   }
+  .sidebar-links a:hover  { color: var(--accent); background: rgba(0,229,160,0.07); }
+  .sidebar-links a.active { color: var(--accent); background: rgba(0,229,160,0.1); }
+  .sidebar-links a.active .step-num { border-color: var(--accent); color: var(--accent); }
+  .sidebar-links.css-sidebar a:hover  { color: var(--accent2); background: rgba(79,142,247,0.08); }
+  .sidebar-links.css-sidebar a.active { color: var(--accent2); background: rgba(79,142,247,0.1); }
+  .sidebar-links.css-sidebar a.active .step-num { border-color: var(--accent2); color: var(--accent2); }
+  .sidebar-links.js-sidebar a:hover  { color: #FFB830; background: rgba(255,184,48,0.08); }
+  .sidebar-links.js-sidebar a.active { color: #FFB830; background: rgba(255,184,48,0.1); }
+  .sidebar-links.js-sidebar a.active .step-num { border-color: #FFB830; color: #FFB830; }
 
+  /* Contenido tutorial */
   .tutorial-content { max-width: 720px; }
-  .tutorial-content h2 {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin-bottom: 0.5rem;
+  .tut-hero {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 2rem 2.2rem; margin-bottom: 2.5rem; position: relative; overflow: hidden;
   }
-  .tutorial-content .meta {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    margin-bottom: 2rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border);
+  .tut-hero::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
   }
-  .tutorial-content .meta span {
-    margin-right: 1.5rem;
-  }
-  .tutorial-step {
-    margin-bottom: 3rem;
-  }
-  .step-number {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-    display: block;
-  }
-  .tutorial-step h3 {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    letter-spacing: -0.02em;
-  }
-  .tutorial-step p { color: var(--text-muted); margin-bottom: 1rem; font-size: 1rem; }
+  .tut-hero.css-hero::before { background: var(--accent2); }
+  .tut-hero.js-hero::before  { background: #FFB830; }
+  .tut-course-label { font-family: var(--font-mono); font-size: 0.66rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 0.6rem; display: block; }
+  .tut-course-label.css-l { color: var(--accent2); }
+  .tut-course-label.js-l  { color: #FFB830; }
+  .tutorial-content h2 { font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.6rem; }
+  .tut-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+  .tut-meta span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem; }
+  .tut-meta span em { font-style: normal; }
+  .tut-intro-p { color: var(--text-muted); margin-bottom: 1rem; font-size: 1rem; }
 
-  .code-snippet {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin: 1.5rem 0;
-  }
-  .snippet-header {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.75rem 1.2rem;
-    background: var(--surface2);
-    border-bottom: 1px solid var(--border);
-  }
-  .snippet-header span {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-  }
+  .tutorial-step { margin-bottom: 2.8rem; }
+  .step-number { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+  .step-number.css-step { color: var(--accent2); }
+  .step-number.js-step  { color: #FFB830; }
+  .tutorial-step h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; margin-bottom: 0.8rem; letter-spacing: -0.02em; }
+  .tutorial-step p { color: var(--text-muted); margin-bottom: 0.9rem; font-size: 1rem; }
+
+  .code-snippet { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 1.4rem 0; }
+  .snippet-header { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.2rem; background: var(--surface2); border-bottom: 1px solid var(--border); }
+  .snippet-header span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
   .snippet-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
-  .snippet-body {
-    padding: 1.2rem 1.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    line-height: 1.9;
-    overflow-x: auto;
-    color: var(--text-muted);
-  }
-  .snippet-body .hl { color: var(--text); }
+  .snippet-body { padding: 1.1rem 1.4rem; font-family: var(--font-mono); font-size: 0.81rem; line-height: 1.9; overflow-x: auto; color: var(--text-muted); }
+  .snippet-body .hl  { color: var(--text); }
   .snippet-body .tag { color: var(--accent2); }
   .snippet-body .attr { color: var(--accent3); }
-  .snippet-body .val { color: var(--accent); }
-  .snippet-body .com { color: #4A5568; font-style: italic; }
+  .snippet-body .val  { color: var(--accent); }
+  .snippet-body .com  { color: #4A5568; font-style: italic; }
+  .snippet-body .prop { color: #FFB830; }
+  .snippet-body .kw   { color: var(--accent2); }
+  .snippet-body .fn   { color: var(--accent); }
+  .snippet-body .str  { color: #A5D6A7; }
 
-  .faq-block {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
+  /* Tip callout */
+  .tip-box {
+    background: rgba(0,229,160,0.06); border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 10px; padding: 1rem 1.2rem; margin: 1.4rem 0;
+    display: flex; gap: 0.8rem; align-items: flex-start;
   }
-  .faq-block h3 {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    color: var(--accent);
-    letter-spacing: -0.02em;
-  }
-  .faq-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin-bottom: 0.8rem;
-    overflow: hidden;
-  }
-  .faq-question {
-    width: 100%;
-    background: none;
-    border: none;
-    color: var(--text);
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 600;
-    padding: 1rem 1.2rem;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: color 0.2s;
-  }
+  .tip-box.css-tip { background: rgba(79,142,247,0.06); border-color: rgba(79,142,247,0.2); }
+  .tip-box.js-tip  { background: rgba(255,184,48,0.06); border-color: rgba(255,184,48,0.2); }
+  .tip-icon { font-size: 1rem; margin-top: 0.1rem; flex-shrink: 0; }
+  .tip-text { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); line-height: 1.7; }
+  .tip-text strong { color: var(--text); font-weight: 600; }
+
+  /* FAQ */
+  .faq-block { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .faq-block h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--accent); letter-spacing: -0.02em; }
+  .faq-block h3.css-faq-h { color: var(--accent2); }
+  .faq-block h3.js-faq-h  { color: #FFB830; }
+  .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .faq-question { width: 100%; background: none; border: none; color: var(--text); font-family: var(--font-display); font-size: 0.93rem; font-weight: 600; padding: 1rem 1.2rem; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
   .faq-question:hover { color: var(--accent); }
-  .faq-question .arrow { transition: transform 0.3s; font-size: 0.8rem; }
+  .faq-question .arrow { transition: transform 0.3s; font-size: 0.75rem; }
   .faq-question.open .arrow { transform: rotate(180deg); }
-  .faq-answer {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-    padding: 0 1.2rem;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s ease, padding 0.35s ease;
-  }
+  .faq-answer { font-size: 0.93rem; color: var(--text-muted); padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
   .faq-answer.open { padding: 0 1.2rem 1rem; max-height: 300px; }
 
-  /* ─── CONTACT ─── */
-  .contact-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    max-width: 1000px;
-  }
-  .contact-info h3 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    letter-spacing: -0.02em;
-  }
+  /* ── FORO ── */
+  .forum-layout { max-width: 860px; }
+  .forum-tabs { display: flex; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .forum-tab { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.45rem 1.1rem; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+  .forum-tab:hover { border-color: rgba(0,229,160,0.4); color: var(--accent); }
+  .forum-tab.active { background: rgba(0,229,160,0.12); border-color: rgba(0,229,160,0.4); color: var(--accent); }
+  .forum-composer { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; margin-bottom: 2.5rem; position: relative; }
+  .forum-composer::before { content: ''; position: absolute; top: -1px; left: 50px; right: 50px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent2), transparent); }
+  .composer-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem; }
+  .composer-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--accent2), var(--accent)); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #0B0F1A; flex-shrink: 0; transition: background 0.3s; }
+  .composer-title { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; color: var(--text); }
+  .composer-subtitle { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); }
+  .composer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .composer-field { display: flex; flex-direction: column; gap: 0.35rem; }
+  .composer-field label { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .composer-field input, .composer-field select, .composer-field textarea { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font-body); font-size: 0.95rem; padding: 0.65rem 0.9rem; outline: none; transition: border-color 0.2s; resize: vertical; }
+  .composer-field input:focus, .composer-field select:focus, .composer-field textarea:focus { border-color: var(--accent2); }
+  .composer-field textarea { min-height: 100px; }
+  .composer-field select option { background: var(--surface); }
+  .composer-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; }
+  .composer-hint { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+  .btn-post { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.7rem 1.6rem; border-radius: 6px; cursor: pointer; background: var(--accent); color: #0B0F1A; border: none; transition: all 0.2s; }
+  .btn-post:hover { background: #00ffb3; transform: translateY(-2px); }
+  .forum-meta-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .forum-count { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+  .forum-count strong { color: var(--accent); }
+  .sort-select { font-family: var(--font-mono); font-size: 0.7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text-muted); padding: 0.35rem 0.7rem; outline: none; cursor: pointer; }
+  .forum-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .comment-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: border-color 0.25s; animation: fadeUp 0.4s ease forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .comment-card:hover { border-color: rgba(0,229,160,0.2); }
+  .comment-top { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+  .comment-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+  .comment-meta { flex: 1; }
+  .comment-author { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .comment-info { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.2rem; flex-wrap: wrap; }
+  .comment-topic { font-family: var(--font-mono); font-size: 0.62rem; padding: 0.2rem 0.55rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .topic-html  { background: rgba(0,229,160,0.1);  color: var(--accent); }
+  .topic-css   { background: rgba(79,142,247,0.12); color: var(--accent2); }
+  .topic-js    { background: rgba(255,184,48,0.12); color: #FFB830; }
+  .topic-otros { background: rgba(255,107,107,0.12);color: var(--accent3); }
+  .comment-time { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); }
+  .comment-body { font-size: 1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; white-space: pre-wrap; word-break: break-word; }
+  .comment-footer { display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--border); padding-top: 0.8rem; }
+  .react-btn { background: none; border: none; cursor: pointer; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.6rem; border-radius: 6px; transition: all 0.2s; }
+  .react-btn:hover { background: rgba(0,229,160,0.08); color: var(--accent); }
+  .react-btn.liked { color: var(--accent); }
+  .delete-btn { background: none; border: none; cursor: pointer; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); margin-left: auto; padding: 0.3rem 0.6rem; border-radius: 6px; transition: all 0.2s; opacity: 0; }
+  .comment-card:hover .delete-btn { opacity: 1; }
+  .delete-btn:hover { background: rgba(255,107,107,0.1); color: var(--accent3); }
+  .forum-empty { text-align: center; padding: 4rem 2rem; border: 1px dashed rgba(255,255,255,0.08); border-radius: 12px; }
+  .forum-empty .ei { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.35; }
+  .forum-empty p { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+  .forum-toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--surface2); border: 1px solid rgba(0,229,160,0.3); border-radius: 10px; padding: 0.85rem 1.4rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); z-index: 999; transform: translateY(20px); opacity: 0; transition: all 0.3s ease; pointer-events: none; }
+  .forum-toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── CONTACT ── */
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; }
+  .contact-info h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.02em; }
   .contact-info p { font-size: 1rem; color: var(--text-muted); margin-bottom: 2rem; }
   .social-links { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
-  .social-links a {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    text-decoration: none;
-    color: var(--text-muted);
-    font-family: var(--font-display);
-    font-size: 0.9rem;
-    font-weight: 600;
-    padding: 0.8rem 1rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    transition: all 0.2s;
-  }
+  .social-links a { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--text-muted); font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; padding: 0.8rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; transition: all 0.2s; }
   .social-links a:hover { border-color: rgba(0,229,160,0.3); color: var(--accent); transform: translateX(4px); }
-  .social-icon {
-    width: 32px; height: 32px;
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .si-gh { background: rgba(255,255,255,0.1); color: #fff; }
-  .si-li { background: rgba(10,102,194,0.2); color: #4F8EF7; }
-  .si-em { background: rgba(0,229,160,0.12); color: var(--accent); }
-
+  .social-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+  .si-gh { background: rgba(255,255,255,0.1); color: #fff; } .si-li { background: rgba(10,102,194,0.2); color: #4F8EF7; } .si-em { background: rgba(0,229,160,0.12); color: var(--accent); }
   .contact-form { display: flex; flex-direction: column; gap: 1rem; }
   .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-  .form-group label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-  .form-group input,
-  .form-group textarea,
-  .form-group select {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 1rem;
-    padding: 0.75rem 1rem;
-    outline: none;
-    transition: border-color 0.2s;
-    resize: vertical;
-  }
-  .form-group input:focus,
-  .form-group textarea:focus,
-  .form-group select:focus { border-color: var(--accent); }
+  .form-group label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .form-group input, .form-group textarea, .form-group select { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font-body); font-size: 1rem; padding: 0.75rem 1rem; outline: none; transition: border-color 0.2s; resize: vertical; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
   .form-group textarea { min-height: 120px; }
   .form-group select option { background: var(--surface); }
-
-  .feedback-widget {
-    margin-top: 2rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-  }
-  .fw-title {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: var(--text-muted);
-  }
+  .feedback-widget { margin-top: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .fw-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-muted); }
   .star-row { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
-  .star {
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: var(--border);
-    transition: color 0.15s;
-    background: none;
-    border: none;
-  }
+  .star { font-size: 1.5rem; cursor: pointer; color: var(--border); transition: color 0.15s; background: none; border: none; }
   .star.lit, .star:hover { color: #FFB830; }
-  .feedback-msg {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--accent);
-    min-height: 1.2rem;
-  }
+  .feedback-msg { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); min-height: 1.2rem; }
+  .form-success { background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.25); border-radius: 8px; padding: 1rem 1.2rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); display: none; margin-top: 0.5rem; }
 
-  .form-success {
-    background: rgba(0,229,160,0.08);
-    border: 1px solid rgba(0,229,160,0.25);
-    border-radius: 8px;
-    padding: 1rem 1.2rem;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--accent);
-    display: none;
-    margin-top: 0.5rem;
-  }
-
-  /* ─── DESIGN GUIDE ─── */
-  .palette-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1rem;
-    margin: 2rem 0;
-  }
-  .palette-swatch {
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
+  /* ── DESIGN GUIDE ── */
+  .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin: 2rem 0; }
+  .palette-swatch { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
   .swatch-color { height: 72px; }
   .swatch-info { padding: 0.7rem; background: var(--surface); }
-  .swatch-name {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 700;
-    margin-bottom: 0.2rem;
-  }
-  .swatch-hex {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--text-muted);
-  }
-  .swatch-role {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    color: var(--text-muted);
-    margin-top: 0.2rem;
-  }
-
+  .swatch-name { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .swatch-hex  { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+  .swatch-role { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); margin-top: 0.2rem; }
   .typography-demo { margin: 2rem 0; }
-  .type-row {
-    padding: 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 1rem;
-  }
-  .type-label {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    margin-bottom: 0.5rem;
-  }
+  .type-row { padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 1rem; }
+  .type-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.5rem; }
 
-  /* ─── SCROLL REVEAL ─── */
+  /* ── ANIMATION ── */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
   .reveal.visible { opacity: 1; transform: none; }
 
-  /* ─── MOBILE ─── */
-  @media (max-width: 768px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-visual { display: none; }
-    .learn-layout { grid-template-columns: 1fr; }
-    .learn-sidebar { display: none; }
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; } .hero-visual { display: none; }
+    .learn-layout { grid-template-columns: 1fr; } .learn-sidebar { display: none; }
     .contact-layout { grid-template-columns: 1fr; }
     .palette-grid { grid-template-columns: repeat(3, 1fr); }
+    .composer-row { grid-template-columns: 1fr; }
+    .nav-links { gap: 1.2rem; }
+    .course-selector { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -641,32 +394,28 @@
 <nav>
   <div class="nav-logo">dev<span>/</span>portfolio</div>
   <ul class="nav-links">
-    <li><a href="#" onclick="showSection('home')" class="active" id="nav-home">Inicio</a></li>
-    <li><a href="#" onclick="showSection('projects')" id="nav-projects">Proyectos</a></li>
-    <li><a href="#" onclick="showSection('learn')" id="nav-learn">Learn HTML</a></li>
-    <li><a href="#" onclick="showSection('contact')" id="nav-contact">Contacto</a></li>
-    <li><a href="#" onclick="showSection('design')" id="nav-design">Guía Visual</a></li>
+    <li><a href="#" onclick="return showSection('home')" class="active" id="nav-home">Inicio</a></li>
+    <li><a href="#" onclick="return showSection('projects')" id="nav-projects">Proyectos</a></li>
+    <li><a href="#" onclick="return showSection('learn')" id="nav-learn">Cursos</a></li>
+    <li><a href="#" onclick="return showSection('forum')" id="nav-forum">Foro</a></li>
+    <li><a href="#" onclick="return showSection('contact')" id="nav-contact">Contacto</a></li>
+    <li><a href="#" onclick="return showSection('design')" id="nav-design">Guía Visual</a></li>
   </ul>
 </nav>
 
-<!-- ═══════════ HOME ═══════════ -->
+<!-- ═══════ HOME ═══════ -->
 <section id="home" class="active">
   <div class="hero-grid">
     <div>
       <span class="hero-badge">✦ Disponible para proyectos</span>
-      <h1 class="hero-title">
-        Desarrollo<br>
-        <span class="line2">web moderno</span><br>
-        y educación.
-      </h1>
+      <h1 class="hero-title">Desarrollo Web<br><span class="line2">Código Limpio</span><br>Y El Arte De Enseñar.</h1>
       <p class="hero-desc">Desarrollador full-stack apasionado por crear experiencias digitales limpias y enseñar programación desde cero.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#" onclick="showSection('projects')">Ver proyectos</a>
-        <a class="btn btn-ghost" href="#" onclick="showSection('learn')">Aprender HTML</a>
+        <a class="btn btn-primary" href="#" onclick="return showSection('projects')">Ver proyectos</a>
+        <a class="btn btn-ghost" href="#" onclick="return showSection('learn')">Aprender a programar</a>
       </div>
       <div class="stats-row">
         <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Proyectos</span></div>
-        <div class="stat"><span class="stat-num">5k+</span><span class="stat-label">Estudiantes</span></div>
         <div class="stat"><span class="stat-num">3y</span><span class="stat-label">Experiencia</span></div>
       </div>
     </div>
@@ -682,7 +431,6 @@
 <span class="k">&lt;/head&gt;</span><br>
 <span class="k">&lt;body&gt;</span><br>
 &nbsp;&nbsp;<span class="k">&lt;h1&gt;</span><span>¡Hola, mundo!</span><span class="k">&lt;/h1&gt;</span><br>
-&nbsp;&nbsp;<span class="k">&lt;p&gt;</span>Bienvenido a mi sitio.<span class="k">&lt;/p&gt;</span><br>
 <span class="k">&lt;/body&gt;</span><br>
 <span class="k">&lt;/html&gt;</span>
         </div>
@@ -691,7 +439,7 @@
   </div>
 </section>
 
-<!-- ═══════════ PROJECTS ═══════════ -->
+<!-- ═══════ PROJECTS ═══════ -->
 <section id="projects">
   <div class="section-header reveal">
     <span class="section-tag">// trabajos seleccionados</span>
@@ -699,218 +447,259 @@
     <p class="section-desc">Una selección de proyectos reales que demuestran mis habilidades en diseño y desarrollo.</p>
   </div>
   <div class="projects-grid">
+
+    <!-- 1 TaskFlow -->
     <div class="project-card reveal">
-      <span class="project-tag">React · Node.js</span>
-      <h3 class="project-title">TaskFlow Dashboard</h3>
-      <p class="project-desc">Aplicación de gestión de tareas con autenticación, filtros en tiempo real y visualización de productividad semanal.</p>
-      <div class="project-links">
-        <a href="#">Demo en vivo</a>
-        <a href="#" class="gh">GitHub</a>
+      <div class="project-banner"></div>
+      <div class="project-inner">
+        <div class="project-head">
+          <div class="project-icon-wrap">📋</div>
+          <div class="project-stack">
+            <span class="stack-pill">React</span>
+            <span class="stack-pill">Node.js</span>
+          </div>
+        </div>
+        <h3 class="project-title">TaskFlow Dashboard</h3>
+        <p class="project-desc">Aplicación de gestión de tareas con autenticación JWT, filtros dinámicos en tiempo real y visualización de productividad semanal mediante gráficos D3.js.</p>
+        <ul class="project-features">
+          <li>Autenticación con JWT + refresh tokens</li>
+          <li>Filtros en tiempo real sin recargar</li>
+          <li>Gráficos de productividad con D3.js</li>
+          <li>Dark mode persistente con localStorage</li>
+        </ul>
       </div>
     </div>
+
+    <!-- 2 DataPulse -->
     <div class="project-card reveal">
-      <span class="project-tag blue">Python · FastAPI</span>
-      <h3 class="project-title">DataPulse API</h3>
-      <p class="project-desc">API REST para análisis de métricas con endpoints documentados en OpenAPI, caché Redis y pruebas automatizadas.</p>
-      <div class="project-links">
-        <a href="#">Documentación</a>
-        <a href="#" class="gh">GitHub</a>
+      <div class="project-banner blue"></div>
+      <div class="project-inner">
+        <div class="project-head">
+          <div class="project-icon-wrap blue">📡</div>
+          <div class="project-stack">
+            <span class="stack-pill">Python</span>
+            <span class="stack-pill">FastAPI</span>
+          </div>
+        </div>
+        <h3 class="project-title">DataPulse API</h3>
+        <p class="project-desc">API REST de alto rendimiento para análisis de métricas empresariales, con documentación OpenAPI, caché Redis y suite completa de pruebas automatizadas.</p>
+        <ul class="project-features">
+          <li class="blue-dot">Documentación OpenAPI interactiva</li>
+          <li class="blue-dot">Caché con Redis (70% mejora latencia)</li>
+          <li class="blue-dot">+98% cobertura de tests con pytest</li>
+          <li class="blue-dot">Despliegue Docker + CI/CD en GitHub Actions</li>
+        </ul>
       </div>
     </div>
+
+    <!-- 3 Portfolio Kit -->
     <div class="project-card reveal">
-      <span class="project-tag red">HTML · CSS · JS</span>
-      <h3 class="project-title">Portfolio Template Kit</h3>
-      <p class="project-desc">Kit de 8 plantillas de portfolio para desarrolladores junior. Sin frameworks, puro HTML/CSS/JS bien estructurado.</p>
-      <div class="project-links">
-        <a href="#">Descargar</a>
-        <a href="#" class="gh">GitHub</a>
+      <div class="project-banner red"></div>
+      <div class="project-inner">
+        <div class="project-head">
+          <div class="project-icon-wrap red">🎨</div>
+          <div class="project-stack">
+            <span class="stack-pill">HTML</span>
+            <span class="stack-pill">CSS</span>
+            <span class="stack-pill">JS</span>
+          </div>
+        </div>
+        <h3 class="project-title">Portfolio Template Kit</h3>
+        <p class="project-desc">Kit de 8 plantillas de portfolio para desarrolladores junior. Sin frameworks, puro HTML/CSS/JS bien estructurado, optimizado para SEO y totalmente accesible.</p>
+        <ul class="project-features">
+          <li class="red-dot">8 plantillas únicas listas para usar</li>
+          <li class="red-dot">Sin dependencias externas ni frameworks</li>
+          <li class="red-dot">WCAG 2.1 AA — accesibilidad completa</li>
+          <li class="red-dot">Lighthouse 100 en todas las métricas</li>
+        </ul>
       </div>
     </div>
+
+    <!-- 4 CodeLearn -->
     <div class="project-card reveal">
-      <span class="project-tag">Vue.js · Supabase</span>
-      <h3 class="project-title">CodeLearn Platform</h3>
-      <p class="project-desc">Plataforma de aprendizaje interactivo con editor de código en el navegador, retos progresivos y seguimiento del progreso.</p>
-      <div class="project-links">
-        <a href="#">Demo en vivo</a>
-        <a href="#" class="gh">GitHub</a>
+      <div class="project-banner"></div>
+      <div class="project-inner">
+        <div class="project-head">
+          <div class="project-icon-wrap">🚀</div>
+          <div class="project-stack">
+            <span class="stack-pill">Vue.js</span>
+            <span class="stack-pill">Supabase</span>
+          </div>
+        </div>
+        <h3 class="project-title">CodeLearn Platform</h3>
+        <p class="project-desc">Plataforma de aprendizaje interactivo con editor de código integrado en el navegador, sistema de retos progresivos y seguimiento detallado del progreso del estudiante.</p>
+        <ul class="project-features">
+          <li>Editor de código con Monaco Editor</li>
+          <li>Retos con sistema de puntaje y ranking</li>
+          <li>Seguimiento de progreso en Supabase</li>
+          <li>Feedback instantáneo con IA integrada</li>
+        </ul>
       </div>
     </div>
+
+    <!-- 5 BlogCMS -->
     <div class="project-card reveal">
-      <span class="project-tag blue">Next.js · Prisma</span>
-      <h3 class="project-title">BlogCMS Pro</h3>
-      <p class="project-desc">CMS headless con editor Markdown, previsualización en tiempo real, SEO automático y exportación a múltiples formatos.</p>
-      <div class="project-links">
-        <a href="#">Demo en vivo</a>
-        <a href="#" class="gh">GitHub</a>
+      <div class="project-banner blue"></div>
+      <div class="project-inner">
+        <div class="project-head">
+          <div class="project-icon-wrap blue">✍️</div>
+          <div class="project-stack">
+            <span class="stack-pill">Next.js</span>
+            <span class="stack-pill">Prisma</span>
+          </div>
+        </div>
+        <h3 class="project-title">BlogCMS Pro</h3>
+        <p class="project-desc">CMS headless de alto rendimiento con editor Markdown enriquecido, previsualización en tiempo real, SEO automático generado por IA y exportación multi-formato.</p>
+        <ul class="project-features">
+          <li class="blue-dot">Editor Markdown con preview en vivo</li>
+          <li class="blue-dot">SEO automático con meta tags IA</li>
+          <li class="blue-dot">Exportación a PDF, RSS y JSON</li>
+          <li class="blue-dot">SSG + ISR para máximo rendimiento</li>
+        </ul>
       </div>
     </div>
+
+    <!-- 6 VizStats -->
     <div class="project-card reveal">
-      <span class="project-tag red">Svelte · D3.js</span>
-      <h3 class="project-title">VizStats</h3>
-      <p class="project-desc">Herramienta de visualización de datos interactiva con gráficas personalizables, exportación a SVG/PNG y modo oscuro.</p>
-      <div class="project-links">
-        <a href="#">Ver app</a>
-        <a href="#" class="gh">GitHub</a>
+      <div class="project-banner amber"></div>
+      <div class="project-inner">
+        <div class="project-head">
+          <div class="project-icon-wrap amber">📊</div>
+          <div class="project-stack">
+            <span class="stack-pill">Svelte</span>
+            <span class="stack-pill">D3.js</span>
+          </div>
+        </div>
+        <h3 class="project-title">VizStats</h3>
+        <p class="project-desc">Herramienta avanzada de visualización de datos con gráficas totalmente personalizables en tiempo real, exportación a SVG/PNG y un potente modo de edición interactivo.</p>
+        <ul class="project-features">
+          <li class="amber-dot">+15 tipos de gráficos personalizables</li>
+          <li class="amber-dot">Edición en tiempo real sin latencia</li>
+          <li class="amber-dot">Exportación SVG, PNG y CSV</li>
+          <li class="amber-dot">Animaciones fluidas con Svelte transitions</li>
+        </ul>
       </div>
     </div>
+
   </div>
 </section>
 
-<!-- ═══════════ LEARN HTML ═══════════ -->
+<!-- ═══════ LEARN ═══════ -->
 <section id="learn">
-  <div class="learn-layout">
-    <aside class="learn-sidebar">
-      <div class="sidebar-label">Tutorial</div>
-      <ul class="sidebar-links">
-        <li><a href="#" class="active" onclick="scrollToStep('intro')">Introducción</a></li>
-        <li><a href="#" onclick="scrollToStep('step1')">Paso 1 — Editor de texto</a></li>
-        <li><a href="#" onclick="scrollToStep('step2')">Paso 2 — Escribir HTML</a></li>
-        <li><a href="#" onclick="scrollToStep('step3')">Paso 3 — Ver en navegador</a></li>
-        <li><a href="#" onclick="scrollToStep('faq')">PQR / Solución de errores</a></li>
-      </ul>
-    </aside>
-    <article class="tutorial-content">
-      <div id="intro">
-        <h2 class="reveal">Tu Primer Sitio Web: Crea un Archivo HTML en 3 Pasos</h2>
-        <p class="meta reveal">
-          <span>⏱ Tiempo estimado: 15 min</span>
-          <span>📚 Nivel: Principiante total</span>
-          <span>🛠 Sin instalaciones previas</span>
-        </p>
-        <p class="reveal" style="color:var(--text-muted); margin-bottom:1.5rem;">Este tutorial fue escrito desde cero para personas que nunca han visto código en su vida. No necesitas saber nada de programación para empezar. Solo necesitas una computadora, tu editor de texto ya instalado y 15 minutos de atención.</p>
-        <p class="reveal" style="color:var(--text-muted); margin-bottom:2rem;">Al terminar, tendrás una página web real que se abre en tu navegador, creada enteramente por ti. ¡Comencemos!</p>
-      </div>
+  <div class="learn-wrapper">
+    <div class="section-header reveal">
+      <span class="section-tag">// ruta de aprendizaje</span>
+      <h2 class="section-title">Cursos de<br>programación web.</h2>
+      <p class="section-desc">Tres cursos diseñados para llevarte de cero a desarrollador. Elige tu ruta y comienza hoy.</p>
+    </div>
 
-      <!-- PASO 1 -->
-      <div class="tutorial-step reveal" id="step1">
-        <span class="step-number">// paso 01</span>
-        <h3>Abre tu editor de texto</h3>
-        <p>Un editor de texto es el programa donde vas a escribir tu código HTML. No uses Word ni Google Docs — estos programas agregan formato invisible que rompe el código.</p>
-        <p>Usa uno de estos editores gratuitos según tu sistema operativo:</p>
-        <div class="code-snippet">
-          <div class="snippet-header"><div class="snippet-dot"></div><span>Opciones recomendadas</span></div>
-          <div class="snippet-body">
-            <span class="hl">Windows:</span>  Bloc de notas (ya instalado) o Notepad++<br>
-            <span class="hl">Mac:</span>      TextEdit (cambiar a modo texto plano)<br>
-            <span class="hl">Linux:</span>    Gedit, Kate o cualquier editor de texto<br><br>
-            <span class="com">// Recomendado para todos: Visual Studio Code (gratis)</span><br>
-            <span class="com">// https://code.visualstudio.com</span>
-          </div>
-        </div>
-        <p>Una vez abierto el editor, verás una pantalla en blanco. ¡Perfecto! Es exactamente donde empieza todo sitio web del mundo.</p>
-      </div>
-
-      <!-- PASO 2 -->
-      <div class="tutorial-step reveal" id="step2">
-        <span class="step-number">// paso 02</span>
-        <h3>Escribe las etiquetas HTML básicas</h3>
-        <p>HTML funciona con <strong style="color:var(--text)">etiquetas</strong>: palabras entre símbolos <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent2)">&lt; &gt;</code> que le dicen al navegador qué es cada cosa. Copia exactamente el siguiente código en tu editor:</p>
-        <div class="code-snippet">
-          <div class="snippet-header"><div class="snippet-dot"></div><span>mi_sitio.html</span></div>
-          <div class="snippet-body">
-<span class="tag">&lt;!DOCTYPE html&gt;</span>  <span class="com">← le dice al navegador que esto es HTML5</span><br>
-<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"es"</span><span class="tag">&gt;</span>      <span class="com">← inicio del documento</span><br>
-<br>
-<span class="tag">&lt;head&gt;</span>                <span class="com">← información del sitio (invisible)</span><br>
-&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>Mi primer sitio<span class="tag">&lt;/title&gt;</span>  <span class="com">← aparece en la pestaña del navegador</span><br>
-<span class="tag">&lt;/head&gt;</span><br>
-<br>
-<span class="tag">&lt;body&gt;</span>                <span class="com">← todo lo visible va aquí</span><br>
-&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>¡Hola, mundo!<span class="tag">&lt;/h1&gt;</span>      <span class="com">← título principal (el más grande)</span><br>
-&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span>Soy mi primera página web creada desde cero.<span class="tag">&lt;/p&gt;</span><br>
-<span class="tag">&lt;/body&gt;</span><br>
-<br>
-<span class="tag">&lt;/html&gt;</span>              <span class="com">← cierre del documento</span>
-          </div>
-        </div>
-        <p>Nota importante: cada etiqueta que abres debe cerrarse. Si escribes <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent2)">&lt;h1&gt;</code> debes cerrar con <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent2)">&lt;/h1&gt;</code> (nota la barra <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent3)">/</code> al inicio). Esto es la regla más importante del HTML.</p>
-        <p>Una vez escrito el código, ve a <strong style="color:var(--text)">Archivo → Guardar como</strong> y guarda el archivo con el nombre <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent)">mi_sitio.html</code>. Asegúrate de que la extensión sea <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent)">.html</code> y no <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent3)">.txt</code>.</p>
-      </div>
-
-      <!-- PASO 3 -->
-      <div class="tutorial-step reveal" id="step3">
-        <span class="step-number">// paso 03</span>
-        <h3>Abre el archivo en tu navegador</h3>
-        <p>Ya tienes tu archivo guardado. Ahora es momento de verlo funcionar como una página web real.</p>
-        <div class="code-snippet">
-          <div class="snippet-header"><div class="snippet-dot"></div><span>Cómo abrir tu archivo</span></div>
-          <div class="snippet-body">
-<span class="hl">Método 1 — Doble clic:</span><br>
-&nbsp;&nbsp;Busca el archivo <span class="val">mi_sitio.html</span> en tu carpeta<br>
-&nbsp;&nbsp;Haz doble clic → se abre en tu navegador predeterminado<br>
-<br>
-<span class="hl">Método 2 — Arrastrar:</span><br>
-&nbsp;&nbsp;Abre tu navegador (Chrome, Firefox, Edge...)<br>
-&nbsp;&nbsp;Arrastra el archivo <span class="val">mi_sitio.html</span> a la ventana del navegador<br>
-<br>
-<span class="hl">Método 3 — Menú del navegador:</span><br>
-&nbsp;&nbsp;Ctrl + O (Windows/Linux) o Cmd + O (Mac)<br>
-&nbsp;&nbsp;Busca y selecciona tu archivo <span class="val">mi_sitio.html</span>
-          </div>
-        </div>
-        <p>Si todo salió bien, verás en el navegador un título grande que dice <strong style="color:var(--accent)">"¡Hola, mundo!"</strong> y debajo un párrafo de texto. La pestaña mostrará "Mi primer sitio".</p>
-        <p>¡Felicitaciones! Acabas de crear tu primer sitio web. A partir de aquí puedes modificar el texto, agregar más etiquetas y personalizarlo como quieras. Cada vez que guardes el archivo y actualices el navegador (F5), verás los cambios.</p>
-      </div>
-
-      <!-- FAQ -->
-      <div class="faq-block reveal" id="faq">
-        <h3>⚠ PQR — Solución de problemas frecuentes</h3>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            El archivo se abre como texto plano, no como página web
-            <span class="arrow">▼</span>
-          </button>
-          <div class="faq-answer">
-            Esto pasa cuando el archivo se guardó con extensión <code style="font-family:var(--font-mono)">.txt</code> en lugar de <code style="font-family:var(--font-mono)">.html</code>. Ve a tu editor, selecciona "Guardar como" y asegúrate de escribir exactamente <code style="font-family:var(--font-mono)">mi_sitio.html</code>. En el Bloc de Notas de Windows, cambia "Tipo" a "Todos los archivos" antes de guardar.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            Cambié el texto pero el navegador no muestra los cambios
-            <span class="arrow">▼</span>
-          </button>
-          <div class="faq-answer">
-            Debes seguir dos pasos en orden: primero guarda el archivo en el editor (Ctrl+S o Cmd+S), y luego recarga el navegador (F5 o Ctrl+R). Si sigues sin ver cambios, cierra la pestaña del navegador y vuelve a abrir el archivo desde cero.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            Los acentos y la "ñ" se ven como caracteres raros
-            <span class="arrow">▼</span>
-          </button>
-          <div class="faq-answer">
-            El navegador no sabe en qué idioma está el texto. Agrega esta etiqueta dentro de <code style="font-family:var(--font-mono)">&lt;head&gt;</code>: <code style="font-family:var(--font-mono)">&lt;meta charset="UTF-8"&gt;</code>. Esto le dice al navegador que use el alfabeto español correctamente.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            El título no aparece en la pestaña del navegador
-            <span class="arrow">▼</span>
-          </button>
-          <div class="faq-answer">
-            Verifica que la etiqueta <code style="font-family:var(--font-mono)">&lt;title&gt;</code> esté dentro de <code style="font-family:var(--font-mono)">&lt;head&gt;</code> y que tenga su cierre <code style="font-family:var(--font-mono)">&lt;/title&gt;</code>. El contenido de <code style="font-family:var(--font-mono)">&lt;head&gt;</code> nunca aparece en el cuerpo de la página, solo en la pestaña y en los motores de búsqueda.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            El navegador abre el archivo pero muestra las etiquetas visibles
-            <span class="arrow">▼</span>
-          </button>
-          <div class="faq-answer">
-            Si ves el texto literal <code style="font-family:var(--font-mono)">&lt;h1&gt;Hola&lt;/h1&gt;</code> en la página, significa que el archivo fue interpretado como texto plano. Confirma que la extensión del archivo termina en <code style="font-family:var(--font-mono)">.html</code> y que el navegador no lo está abriendo desde un editor de texto embebido.
-          </div>
+    <!-- Selector de curso -->
+    <div class="course-selector reveal" id="course-selector">
+      <div class="course-tab active" id="tab-html" onclick="selectCourse('html')">
+        <span class="ctab-badge">Fundamentos</span>
+        <span class="ctab-icon">🌐</span>
+        <span class="ctab-label">Módulo 01</span>
+        <span class="ctab-title html-color">HTML</span>
+        <div class="ctab-meta">
+          <span>⏱ 15 min</span>
+          <span>📚 5 lecciones</span>
         </div>
       </div>
-    </article>
+      <div class="course-tab css-tab" id="tab-css" onclick="selectCourse('css')">
+        <span class="ctab-badge css-b">Estilo Visual</span>
+        <span class="ctab-icon">🎨</span>
+        <span class="ctab-label">Módulo 02</span>
+        <span class="ctab-title css-color">CSS</span>
+        <div class="ctab-meta">
+          <span>⏱ 20 min</span>
+          <span>📚 5 lecciones</span>
+        </div>
+      </div>
+      <div class="course-tab js-tab" id="tab-js" onclick="selectCourse('js')">
+        <span class="ctab-badge js-b">Interactividad</span>
+        <span class="ctab-icon">⚡</span>
+        <span class="ctab-label">Módulo 03</span>
+        <span class="ctab-title js-color">JavaScript</span>
+        <div class="ctab-meta">
+          <span>⏱ 25 min</span>
+          <span>📚 5 lecciones</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="learn-layout">
+      <!-- Sidebar -->
+      <aside class="learn-sidebar" id="learn-sidebar">
+        <div class="sidebar-progress" id="sidebar-progress">
+          <div class="prog-title">Tu progreso</div>
+          <div class="prog-bar-wrap"><div class="prog-bar" id="prog-bar" style="width:20%"></div></div>
+          <div class="prog-label" id="prog-label">Paso <strong>1</strong> de 5</div>
+        </div>
+
+        <div class="sidebar-module" id="sidebar-nav">
+          <!-- se inyecta por JS -->
+        </div>
+      </aside>
+
+      <!-- Contenido -->
+      <article id="tutorial-area">
+        <!-- se inyecta por JS -->
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- ═══════════ CONTACT ═══════════ -->
+<!-- ═══════ FORO ═══════ -->
+<section id="forum">
+  <div class="forum-layout">
+    <div class="section-header reveal">
+      <span class="section-tag">// comunidad</span>
+      <h2 class="section-title">Foro de<br>discusión.</h2>
+      <p class="section-desc">Comparte dudas, avances y aprende junto a la comunidad. Todos los niveles son bienvenidos.</p>
+    </div>
+    <div class="forum-tabs reveal">
+      <button class="forum-tab active" onclick="setTopic('todos')">Todos</button>
+      <button class="forum-tab" onclick="setTopic('HTML')">HTML</button>
+      <button class="forum-tab" onclick="setTopic('CSS')">CSS</button>
+      <button class="forum-tab" onclick="setTopic('JavaScript')">JavaScript</button>
+      <button class="forum-tab" onclick="setTopic('Otros')">Otros</button>
+    </div>
+    <div class="forum-composer reveal">
+      <div class="composer-header">
+        <div class="composer-avatar" id="composer-avatar">TU</div>
+        <div>
+          <div class="composer-title">Nuevo comentario</div>
+          <div class="composer-subtitle">Visible para toda la comunidad · guardado en tu navegador</div>
+        </div>
+      </div>
+      <div class="composer-row">
+        <div class="composer-field"><label>Tu nombre *</label><input type="text" id="f-forum-name" placeholder="Ej: Carlos Mendez" maxlength="40"></div>
+        <div class="composer-field"><label>Tema</label>
+          <select id="f-forum-topic">
+            <option value="HTML">HTML</option><option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option><option value="Otros">Otros</option>
+          </select>
+        </div>
+      </div>
+      <div class="composer-field"><label>Mensaje *</label><textarea id="f-forum-msg" placeholder="Escribe tu pregunta, aporte o comentario..." maxlength="600"></textarea></div>
+      <div class="composer-actions">
+        <span class="composer-hint" id="char-count">0 / 600 caracteres</span>
+        <button class="btn-post" onclick="postComment()">Publicar →</button>
+      </div>
+    </div>
+    <div class="forum-meta-bar reveal">
+      <span class="forum-count"><strong id="comment-count">0</strong> comentarios</span>
+      <select class="sort-select" id="sort-select" onchange="renderComments()">
+        <option value="newest">Más recientes</option>
+        <option value="oldest">Más antiguos</option>
+        <option value="popular">Más gustados</option>
+      </select>
+    </div>
+    <div class="forum-list" id="forum-list"></div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
 <section id="contact">
   <div class="section-header reveal">
     <span class="section-tag">// hablemos</span>
@@ -923,24 +712,9 @@
         <h3>Canales de comunicación</h3>
         <p>Respondo dentro de las 24 horas en días hábiles. Para proyectos urgentes, el correo electrónico es el canal más rápido.</p>
         <ul class="social-links">
-          <li>
-            <a href="https://github.com" target="_blank">
-              <span class="social-icon si-gh">GH</span>
-              GitHub — Código abierto y proyectos
-            </a>
-          </li>
-          <li>
-            <a href="https://linkedin.com" target="_blank">
-              <span class="social-icon si-li">in</span>
-              LinkedIn — Perfil profesional
-            </a>
-          </li>
-          <li>
-            <a href="mailto:hola@portfolio.dev">
-              <span class="social-icon si-em">@</span>
-              hola@portfolio.dev — Email directo
-            </a>
-          </li>
+          <li><a href="https://github.com/SNIKTER" target="_blank"><span class="social-icon si-gh">GH</span>GitHub — Código abierto y proyectos</a></li>
+          <li><a href="https://www.linkedin.com/in/jonathanrodolfocr/" target="_blank"><span class="social-icon si-li">in</span>LinkedIn — Perfil profesional</a></li>
+          <li><a href="mailto:j.r.c.r.24@outlook.com"><span class="social-icon si-em">@</span>j.r.c.r.24@outlook.com — Email directo</a></li>
         </ul>
       </div>
       <div class="feedback-widget reveal" style="margin-top:2rem;">
@@ -957,223 +731,490 @@
     </div>
     <div class="reveal">
       <div class="contact-form" id="contact-form">
-        <div class="form-group">
-          <label>Nombre completo</label>
-          <input type="text" placeholder="Ej: María Gómez" id="f-name">
-        </div>
-        <div class="form-group">
-          <label>Correo electrónico</label>
-          <input type="email" placeholder="tu@correo.com" id="f-email">
-        </div>
-        <div class="form-group">
-          <label>Motivo de contacto</label>
-          <select id="f-subject">
-            <option value="">Selecciona una opción...</option>
-            <option>Propuesta de proyecto</option>
-            <option>Consulta sobre el tutorial</option>
-            <option>Colaboración</option>
-            <option>Otro</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Mensaje</label>
-          <textarea placeholder="Cuéntame sobre tu proyecto o duda..." id="f-msg"></textarea>
-        </div>
+        <div class="form-group"><label>Nombre completo</label><input type="text" placeholder="Ej: María Gómez" id="f-name"></div>
+        <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="tu@correo.com" id="f-email"></div>
+        <div class="form-group"><label>Motivo de contacto</label><select id="f-subject"><option value="">Selecciona una opción...</option><option>Propuesta de proyecto</option><option>Consulta sobre el tutorial</option><option>Colaboración</option><option>Otro</option></select></div>
+        <div class="form-group"><label>Mensaje</label><textarea placeholder="Cuéntame sobre tu proyecto o duda..." id="f-msg"></textarea></div>
         <button class="btn btn-primary" onclick="sendForm()" style="align-self:flex-start">Enviar mensaje</button>
-        <div class="form-success" id="form-success">
-          ✓ Mensaje recibido. Te responderé pronto.
-        </div>
+        <div class="form-success" id="form-success">✓ Mensaje recibido. Te responderé pronto.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ DESIGN GUIDE ═══════════ -->
+<!-- ═══════ DESIGN GUIDE ═══════ -->
 <section id="design">
   <div class="section-header reveal">
     <span class="section-tag">// propuesta visual</span>
     <h2 class="section-title">Guía de diseño<br>del sitio.</h2>
     <p class="section-desc">Documentación completa de la paleta de colores, tipografías y decisiones de diseño que conforman este portfolio.</p>
   </div>
-
   <div class="reveal">
     <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;letter-spacing:-0.02em;">1. Paleta de Colores</h3>
-    <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1.5rem;">5 colores cuidadosamente seleccionados para un portfolio tech moderno con tema oscuro. El fondo oscuro reduce la fatiga visual y destaca los elementos de código.</p>
+    <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1.5rem;">5 colores seleccionados para un portfolio tech moderno con tema oscuro.</p>
     <div class="palette-grid">
-      <div class="palette-swatch">
-        <div class="swatch-color" style="background:#0B0F1A;"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Midnight</div>
-          <div class="swatch-hex">#0B0F1A</div>
-          <div class="swatch-role">Fondo principal</div>
-        </div>
-      </div>
-      <div class="palette-swatch">
-        <div class="swatch-color" style="background:#131929;"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Navy Surface</div>
-          <div class="swatch-hex">#131929</div>
-          <div class="swatch-role">Tarjetas / superficies</div>
-        </div>
-      </div>
-      <div class="palette-swatch">
-        <div class="swatch-color" style="background:#00E5A0;"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Electric Mint</div>
-          <div class="swatch-hex">#00E5A0</div>
-          <div class="swatch-role">Acento primario / CTA</div>
-        </div>
-      </div>
-      <div class="palette-swatch">
-        <div class="swatch-color" style="background:#4F8EF7;"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Sky Blue</div>
-          <div class="swatch-hex">#4F8EF7</div>
-          <div class="swatch-role">Acento secundario</div>
-        </div>
-      </div>
-      <div class="palette-swatch">
-        <div class="swatch-color" style="background:#EDF2FF;"></div>
-        <div class="swatch-info">
-          <div class="swatch-name">Frost</div>
-          <div class="swatch-hex">#EDF2FF</div>
-          <div class="swatch-role">Texto principal</div>
-        </div>
-      </div>
+      <div class="palette-swatch"><div class="swatch-color" style="background:#0B0F1A;"></div><div class="swatch-info"><div class="swatch-name">Midnight</div><div class="swatch-hex">#0B0F1A</div><div class="swatch-role">Fondo principal</div></div></div>
+      <div class="palette-swatch"><div class="swatch-color" style="background:#131929;"></div><div class="swatch-info"><div class="swatch-name">Navy Surface</div><div class="swatch-hex">#131929</div><div class="swatch-role">Tarjetas</div></div></div>
+      <div class="palette-swatch"><div class="swatch-color" style="background:#00E5A0;"></div><div class="swatch-info"><div class="swatch-name">Electric Mint</div><div class="swatch-hex">#00E5A0</div><div class="swatch-role">Acento primario</div></div></div>
+      <div class="palette-swatch"><div class="swatch-color" style="background:#4F8EF7;"></div><div class="swatch-info"><div class="swatch-name">Sky Blue</div><div class="swatch-hex">#4F8EF7</div><div class="swatch-role">Acento secundario</div></div></div>
+      <div class="palette-swatch"><div class="swatch-color" style="background:#EDF2FF;"></div><div class="swatch-info"><div class="swatch-name">Frost</div><div class="swatch-hex">#EDF2FF</div><div class="swatch-role">Texto principal</div></div></div>
     </div>
-
     <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin:2.5rem 0 0.5rem;letter-spacing:-0.02em;">2. Tipografía</h3>
-    <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1.5rem;">Tres fuentes con roles distintos para máxima legibilidad y personalidad visual.</p>
     <div class="typography-demo">
-      <div class="type-row">
-        <div class="type-label">Display / Headings — Syne 800</div>
-        <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Desarrollador Full-Stack</div>
-        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">Elegida por su geometría moderna y peso visual fuerte. Perfecta para títulos de impacto.</div>
-      </div>
-      <div class="type-row">
-        <div class="type-label">Body / Prose — Crimson Pro 400</div>
-        <div style="font-family:var(--font-body);font-size:1.15rem;">Aprender a programar es una de las habilidades más valiosas del siglo XXI. Con paciencia y práctica, cualquier persona puede crear su primer sitio web desde cero.</div>
-        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">Fuente serif clásica que aporta calidez y elegancia al contenido educativo largo.</div>
-      </div>
-      <div class="type-row">
-        <div class="type-label">Code / Labels — JetBrains Mono 400</div>
-        <div style="font-family:var(--font-mono);font-size:0.9rem;color:var(--accent);">&lt;html&gt; &lt;body&gt; &lt;h1&gt; &lt;p&gt; &lt;/p&gt; &lt;/h1&gt; &lt;/body&gt; &lt;/html&gt;</div>
-        <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">Diseñada específicamente para código. Cada caracter es perfectamente distinguible.</div>
-      </div>
+      <div class="type-row"><div class="type-label">Display / Headings — Syne 800</div><div style="font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Desarrollador Full-Stack</div></div>
+      <div class="type-row"><div class="type-label">Body / Prose — Crimson Pro 400</div><div style="font-family:var(--font-body);font-size:1.15rem;">Aprender a programar es una de las habilidades más valiosas del siglo XXI.</div></div>
+      <div class="type-row"><div class="type-label">Code / Labels — JetBrains Mono 400</div><div style="font-family:var(--font-mono);font-size:0.9rem;color:var(--accent);">&lt;html&gt; &lt;body&gt; &lt;h1&gt; &lt;p&gt; &lt;/p&gt; &lt;/h1&gt; &lt;/body&gt; &lt;/html&gt;</div></div>
     </div>
-
     <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin:2.5rem 0 0.5rem;letter-spacing:-0.02em;">3. Estructura de Navegación</h3>
     <div class="code-snippet">
       <div class="snippet-header"><div class="snippet-dot"></div><span>Secciones del sitio</span></div>
-      <div class="snippet-body">
-<span class="hl">Inicio</span>      → Hero con propuesta de valor, código animado y estadísticas<br>
-<span class="hl">Proyectos</span>   → Grid de 6 proyectos reales con tecnologías y enlaces<br>
-<span class="hl">Learn HTML</span>  → Tutorial original "Tu Primer Sitio Web" + FAQ/PQR<br>
-<span class="hl">Contacto</span>    → Formulario + GitHub/LinkedIn/Email + widget de calificación<br>
-<span class="hl">Guía Visual</span> → Esta sección: paleta, tipografía y decisiones de diseño
-      </div>
-    </div>
-
-    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin:2.5rem 0 0.5rem;letter-spacing:-0.02em;">4. Canales de Comunicación</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:1rem;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;">
-        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em;">Canal 01</div>
-        <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Formulario de contacto</div>
-        <div style="font-size:0.9rem;color:var(--text-muted);">Captura nombre, correo, motivo y mensaje. Validación en el cliente. Simulación de envío con confirmación visual. Ideal para consultas detalladas.</div>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;">
-        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent2);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em;">Canal 02</div>
-        <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Redes profesionales</div>
-        <div style="font-size:0.9rem;color:var(--text-muted);">GitHub para explorar código real, LinkedIn para contexto profesional y email directo para respuesta rápida. Cada enlace abre en pestaña nueva.</div>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;">
-        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent3);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em;">Canal 03</div>
-        <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Widget de satisfacción</div>
-        <div style="font-size:0.9rem;color:var(--text-muted);">Calificación de 1 a 5 estrellas del tutorial HTML. Respuesta inmediata con mensaje personalizado. Sin formulario ni registro requerido.</div>
-      </div>
+      <div class="snippet-body"><span class="hl">Inicio</span>      → Hero con propuesta de valor y estadísticas<br><span class="hl">Proyectos</span>   → Grid de 6 proyectos con tarjetas sin links<br><span class="hl">Cursos</span>      → HTML + CSS + JavaScript con navegación tipo academia<br><span class="hl">Foro</span>        → Comentarios dinámicos con localStorage<br><span class="hl">Contacto</span>    → Formulario + redes + widget de calificación<br><span class="hl">Guía Visual</span> → Paleta, tipografía y decisiones de diseño</div>
     </div>
   </div>
 </section>
 
+<div class="forum-toast" id="forum-toast"></div>
+
 <script>
-  // ─── Navegación ───
-  function showSection(id) {
-    document.querySelectorAll('section').forEach(s => {
-      s.classList.remove('active');
-      s.style.display = 'none';
-    });
-    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+// ─── Datos de los cursos ──────────────────────────────────────────────────
+const COURSES = {
+  html: {
+    color: 'accent',
+    heroClass: '',
+    labelClass: '',
+    stepClass: '',
+    barClass: '',
+    progClass: '',
+    sidebar: [
+      { id:'html-intro',  label:'Introducción a HTML' },
+      { id:'html-s1',     label:'El editor de texto' },
+      { id:'html-s2',     label:'Etiquetas básicas' },
+      { id:'html-s3',     label:'Abrir en navegador' },
+      { id:'html-faq',    label:'PQR & Solución de errores' },
+    ],
+    content: `
+      <div class="tut-hero reveal" id="html-intro">
+        <span class="tut-course-label">// Módulo 01 — HTML</span>
+        <h2>Tu Primer Sitio Web en 3 Pasos</h2>
+        <p class="tut-intro-p" style="margin-top:0.8rem;">Tutorial escrito desde cero para personas que nunca han visto código. Sin instalaciones, sin requisitos previos.</p>
+        <div class="tut-meta">
+          <span><em>⏱</em> 15 min estimados</span>
+          <span><em>📚</em> Nivel principiante</span>
+          <span><em>🛠</em> Sin instalaciones</span>
+        </div>
+      </div>
+      <div class="tutorial-step reveal" id="html-s1">
+        <span class="step-number">// paso 01</span>
+        <h3>Abre tu editor de texto</h3>
+        <p>Un editor de texto es el programa donde escribirás tu código HTML. No uses Word ni Google Docs — agregan formato invisible que rompe el código.</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>Opciones recomendadas</span></div>
+          <div class="snippet-body"><span class="hl">Windows:</span>  Bloc de notas o Notepad++<br><span class="hl">Mac:</span>      TextEdit (modo texto plano)<br><span class="hl">Linux:</span>    Gedit o Kate<br><br><span class="com">// Recomendado para todos: Visual Studio Code (gratis)</span></div>
+        </div>
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <span class="tip-text"><strong>Tip:</strong> VS Code tiene resaltado de sintaxis y autocompletado que te ahorrarán muchos errores desde el inicio.</span>
+        </div>
+      </div>
+      <div class="tutorial-step reveal" id="html-s2">
+        <span class="step-number">// paso 02</span>
+        <h3>Escribe las etiquetas HTML básicas</h3>
+        <p>HTML funciona con <strong style="color:var(--text)">etiquetas</strong>: palabras entre símbolos <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent2)">&lt; &gt;</code>. Copia exactamente el siguiente código:</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>mi_sitio.html</span></div>
+          <div class="snippet-body"><span class="tag">&lt;!DOCTYPE html&gt;</span><br><span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"es"</span><span class="tag">&gt;</span><br><span class="tag">&lt;head&gt;</span><br>&nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span><br>&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>Mi primer sitio<span class="tag">&lt;/title&gt;</span><br><span class="tag">&lt;/head&gt;</span><br><span class="tag">&lt;body&gt;</span><br>&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>¡Hola, mundo!<span class="tag">&lt;/h1&gt;</span><br>&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span>Soy mi primera página web.<span class="tag">&lt;/p&gt;</span><br><span class="tag">&lt;/body&gt;</span><br><span class="tag">&lt;/html&gt;</span></div>
+        </div>
+        <p>Guarda el archivo como <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent)">mi_sitio.html</code> — la extensión <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent)">.html</code> es obligatoria.</p>
+      </div>
+      <div class="tutorial-step reveal" id="html-s3">
+        <span class="step-number">// paso 03</span>
+        <h3>Abre el archivo en tu navegador</h3>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>Cómo abrir tu archivo</span></div>
+          <div class="snippet-body"><span class="hl">Método 1 — Doble clic:</span><br>&nbsp;&nbsp;Busca <span class="val">mi_sitio.html</span> y haz doble clic<br><br><span class="hl">Método 2 — Arrastrar:</span><br>&nbsp;&nbsp;Arrastra el archivo a la ventana del navegador<br><br><span class="hl">Método 3 — Menú:</span><br>&nbsp;&nbsp;Ctrl+O (Windows) o Cmd+O (Mac)</div>
+        </div>
+        <p>Si todo salió bien, verás <strong style="color:var(--accent)">"¡Hola, mundo!"</strong> en el navegador. ¡Felicitaciones, creaste tu primer sitio web!</p>
+      </div>
+      <div class="faq-block reveal" id="html-faq">
+        <h3>⚠ PQR — Solución de problemas frecuentes</h3>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">El archivo se abre como texto plano<span class="arrow">▼</span></button><div class="faq-answer">El archivo se guardó con extensión .txt. Usa "Guardar como" y escribe mi_sitio.html. En Windows, cambia "Tipo" a "Todos los archivos".</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Cambié el texto pero el navegador no actualiza<span class="arrow">▼</span></button><div class="faq-answer">Primero guarda (Ctrl+S), luego recarga el navegador (F5). Si persiste, cierra la pestaña y abre el archivo de nuevo.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Los acentos y la ñ se ven raros<span class="arrow">▼</span></button><div class="faq-answer">Agrega &lt;meta charset="UTF-8"&gt; dentro de &lt;head&gt;. Esto le dice al navegador que use el alfabeto español.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">El título no aparece en la pestaña<span class="arrow">▼</span></button><div class="faq-answer">Verifica que &lt;title&gt; esté dentro de &lt;head&gt; y que tenga su cierre &lt;/title&gt;.</div></div>
+      </div>`
+  },
 
-    const sec = document.getElementById(id);
-    sec.style.display = (id === 'home') ? 'flex' : 'block';
-    sec.classList.add('active');
-    document.getElementById('nav-' + id).classList.add('active');
-    window.scrollTo({ top: 0 });
-    setTimeout(triggerReveal, 80);
-    return false;
+  css: {
+    color: 'accent2',
+    heroClass: 'css-hero',
+    labelClass: 'css-l',
+    stepClass: 'css-step',
+    barClass: 'css-bar',
+    progClass: 'css-prog',
+    sidebar: [
+      { id:'css-intro',  label:'¿Qué es CSS?' },
+      { id:'css-s1',     label:'Enlazar CSS al HTML' },
+      { id:'css-s2',     label:'Selectores y propiedades' },
+      { id:'css-s3',     label:'Colores y tipografía' },
+      { id:'css-faq',    label:'Errores comunes' },
+    ],
+    content: `
+      <div class="tut-hero css-hero reveal" id="css-intro">
+        <span class="tut-course-label css-l">// Módulo 02 — CSS</span>
+        <h2>Dale estilo a tu HTML con CSS</h2>
+        <p class="tut-intro-p" style="margin-top:0.8rem;">CSS es el lenguaje que controla cómo se ve tu sitio: colores, tipografías, espaciados y mucho más. ¡Transfórmalo!</p>
+        <div class="tut-meta">
+          <span><em>⏱</em> 20 min estimados</span>
+          <span><em>📚</em> Nivel principiante</span>
+          <span><em>🎨</em> Requiere HTML básico</span>
+        </div>
+      </div>
+      <div class="tutorial-step reveal" id="css-s1">
+        <span class="step-number css-step">// paso 01</span>
+        <h3>Crea un archivo CSS y enlázalo</h3>
+        <p>Crea un nuevo archivo llamado <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent2)">estilos.css</code> en la misma carpeta que tu HTML. Luego enlázalo dentro del <code style="font-family:var(--font-mono);font-size:0.85em;color:var(--accent2)">&lt;head&gt;</code>:</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>mi_sitio.html — dentro de &lt;head&gt;</span></div>
+          <div class="snippet-body"><span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"estilos.css"</span><span class="tag">&gt;</span></div>
+        </div>
+        <div class="tip-box css-tip">
+          <span class="tip-icon">💡</span>
+          <span class="tip-text"><strong>Tip:</strong> El archivo CSS debe estar en la misma carpeta que tu HTML, o ajusta el path del <code style="color:var(--accent2)">href</code>.</span>
+        </div>
+      </div>
+      <div class="tutorial-step reveal" id="css-s2">
+        <span class="step-number css-step">// paso 02</span>
+        <h3>Selectores y propiedades CSS</h3>
+        <p>Un selector apunta a un elemento HTML; dentro de llaves defines las propiedades que cambiarán su aspecto:</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>estilos.css</span></div>
+          <div class="snippet-body"><span class="com">/* Selector de etiqueta */</span><br><span class="tag">h1</span> {<br>&nbsp;&nbsp;<span class="prop">font-size</span>: <span class="val">2rem</span>;<br>&nbsp;&nbsp;<span class="prop">color</span>: <span class="val">#2563EB</span>;<br>}<br><br><span class="com">/* Selector de clase */</span><br><span class="tag">.destacado</span> {<br>&nbsp;&nbsp;<span class="prop">background</span>: <span class="val">#DBEAFE</span>;<br>&nbsp;&nbsp;<span class="prop">padding</span>: <span class="val">0.5rem 1rem</span>;<br>}</div>
+        </div>
+      </div>
+      <div class="tutorial-step reveal" id="css-s3">
+        <span class="step-number css-step">// paso 03</span>
+        <h3>Colores y tipografía</h3>
+        <p>Puedes usar colores en hex, rgb o nombres de color. Para tipografías, Google Fonts es la opción más sencilla:</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>estilos.css — ejemplo completo</span></div>
+          <div class="snippet-body"><span class="tag">body</span> {<br>&nbsp;&nbsp;<span class="prop">font-family</span>: <span class="val">'Poppins', sans-serif</span>;<br>&nbsp;&nbsp;<span class="prop">background-color</span>: <span class="val">#F8FAFC</span>;<br>&nbsp;&nbsp;<span class="prop">color</span>: <span class="val">#0F172A</span>;<br>&nbsp;&nbsp;<span class="prop">margin</span>: <span class="val">0</span>;<br>&nbsp;&nbsp;<span class="prop">padding</span>: <span class="val">2rem</span>;<br>}<br><br><span class="tag">h1</span> {<br>&nbsp;&nbsp;<span class="prop">color</span>: <span class="val">#1E40AF</span>;<br>&nbsp;&nbsp;<span class="prop">font-size</span>: <span class="val">clamp(1.5rem, 4vw, 3rem)</span>;<br>}</div>
+        </div>
+        <div class="tip-box css-tip">
+          <span class="tip-icon">🎨</span>
+          <span class="tip-text"><strong>Recurso:</strong> Usa <strong>coolors.co</strong> para generar paletas de colores armoniosas para tu sitio.</span>
+        </div>
+      </div>
+      <div class="faq-block reveal" id="css-faq">
+        <h3 class="css-faq-h">⚠ Errores comunes en CSS</h3>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Los estilos no se aplican en el navegador<span class="arrow">▼</span></button><div class="faq-answer">Verifica que el &lt;link&gt; al CSS esté dentro del &lt;head&gt; y que el nombre del archivo sea exactamente igual (respeta mayúsculas).</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">La clase CSS no afecta al elemento<span class="arrow">▼</span></button><div class="faq-answer">En el HTML usa class="nombre" (sin punto). El punto solo va en el archivo CSS para seleccionar clases.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">El color no cambia aunque lo edité<span class="arrow">▼</span></button><div class="faq-answer">Recarga el navegador con Ctrl+Shift+R (hard reload) para limpiar la caché. El navegador puede tener guardada la versión anterior.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">La fuente de Google Fonts no carga<span class="arrow">▼</span></button><div class="faq-answer">El &lt;link&gt; de Google Fonts debe ir ANTES del &lt;link&gt; a tu CSS en el &lt;head&gt;, y necesitas conexión a internet para que cargue.</div></div>
+      </div>`
+  },
+
+  js: {
+    color: 'amber',
+    heroClass: 'js-hero',
+    labelClass: 'js-l',
+    stepClass: 'js-step',
+    barClass: 'js-bar',
+    progClass: 'js-prog',
+    sidebar: [
+      { id:'js-intro',  label:'¿Qué es JavaScript?' },
+      { id:'js-s1',     label:'Tu primer script' },
+      { id:'js-s2',     label:'Variables y funciones' },
+      { id:'js-s3',     label:'Manipular el DOM' },
+      { id:'js-faq',    label:'Errores comunes' },
+    ],
+    content: `
+      <div class="tut-hero js-hero reveal" id="js-intro">
+        <span class="tut-course-label js-l">// Módulo 03 — JavaScript</span>
+        <h2>Hazlo interactivo con JavaScript</h2>
+        <p class="tut-intro-p" style="margin-top:0.8rem;">JavaScript le da vida a tu sitio: botones que responden, contenido que cambia y lógica que se ejecuta en el navegador.</p>
+        <div class="tut-meta">
+          <span><em>⏱</em> 25 min estimados</span>
+          <span><em>📚</em> Nivel principiante</span>
+          <span><em>⚡</em> Requiere HTML + CSS</span>
+        </div>
+      </div>
+      <div class="tutorial-step reveal" id="js-s1">
+        <span class="step-number js-step">// paso 01</span>
+        <h3>Añade tu primer script</h3>
+        <p>Agrega JavaScript al final de tu HTML, justo antes del cierre de <code style="font-family:var(--font-mono);font-size:0.85em;color:#FFB830">&lt;/body&gt;</code>. Esto garantiza que el HTML ya esté cargado:</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>mi_sitio.html</span></div>
+          <div class="snippet-body"><span class="com">  &lt;!-- justo antes de &lt;/body&gt; --&gt;</span><br>  <span class="tag">&lt;script&gt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"¡JavaScript funcionando!"</span>);<br>  <span class="tag">&lt;/script&gt;</span><br><span class="tag">&lt;/body&gt;</span></div>
+        </div>
+        <div class="tip-box js-tip">
+          <span class="tip-icon">🔍</span>
+          <span class="tip-text"><strong>Tip:</strong> Abre la consola del navegador con <strong>F12 → Console</strong> para ver los mensajes de <code style="color:#FFB830">console.log()</code>.</span>
+        </div>
+      </div>
+      <div class="tutorial-step reveal" id="js-s2">
+        <span class="step-number js-step">// paso 02</span>
+        <h3>Variables y funciones</h3>
+        <p>Las variables guardan datos y las funciones agrupan código que puedes reutilizar:</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>script.js</span></div>
+          <div class="snippet-body"><span class="com">// Variables</span><br><span class="kw">const</span> nombre = <span class="str">"María"</span>;<br><span class="kw">let</span> contador = <span class="val">0</span>;<br><br><span class="com">// Función</span><br><span class="kw">function</span> <span class="fn">saludar</span>() {<br>&nbsp;&nbsp;<span class="fn">alert</span>(<span class="str">"¡Hola, "</span> + nombre + <span class="str">"!"</span>);<br>&nbsp;&nbsp;contador++;<br>&nbsp;&nbsp;<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Saludos dados: "</span> + contador);<br>}</div>
+        </div>
+      </div>
+      <div class="tutorial-step reveal" id="js-s3">
+        <span class="step-number js-step">// paso 03</span>
+        <h3>Manipular el DOM</h3>
+        <p>El DOM es el árbol de elementos HTML que puedes modificar con JavaScript para cambiar texto, colores y más:</p>
+        <div class="code-snippet">
+          <div class="snippet-header"><div class="snippet-dot"></div><span>Cambiar contenido con JS</span></div>
+          <div class="snippet-body"><span class="com">// Seleccionar un elemento</span><br><span class="kw">const</span> titulo = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"mi-titulo"</span>);<br><br><span class="com">// Cambiar su texto</span><br>titulo.<span class="prop">textContent</span> = <span class="str">"¡Texto cambiado!"</span>;<br><br><span class="com">// Cambiar su color</span><br>titulo.<span class="prop">style</span>.<span class="prop">color</span> = <span class="str">"#F59E0B"</span>;<br><br><span class="com">// Escuchar un click en un botón</span><br><span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"mi-btn"</span>)<br>&nbsp;&nbsp;.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, <span class="kw">function</span>() {<br>&nbsp;&nbsp;&nbsp;&nbsp;titulo.<span class="prop">textContent</span> = <span class="str">"¡Hiciste click!"</span>;<br>&nbsp;&nbsp;});</div>
+        </div>
+        <div class="tip-box js-tip">
+          <span class="tip-icon">⚡</span>
+          <span class="tip-text"><strong>Resultado:</strong> Con estos tres pasos ya puedes crear botones que cambian texto, contadores y validaciones básicas de formularios.</span>
+        </div>
+      </div>
+      <div class="faq-block reveal" id="js-faq">
+        <h3 class="js-faq-h">⚠ Errores comunes en JavaScript</h3>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">La consola muestra "is not defined"<span class="arrow">▼</span></button><div class="faq-answer">Estás usando una variable o función antes de declararla. Revisa el orden del código o usa "const" al inicio del script.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">El evento click no responde<span class="arrow">▼</span></button><div class="faq-answer">Verifica que el script esté al final del body o dentro de DOMContentLoaded para que el elemento ya exista cuando el JS lo busca.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">getElementById devuelve null<span class="arrow">▼</span></button><div class="faq-answer">El id en el HTML y en el JS deben ser idénticos (mayúsculas incluidas). Revisa que no haya typos en ninguno de los dos lados.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Los cambios en el archivo no se ven<span class="arrow">▼</span></button><div class="faq-answer">Guarda el archivo (Ctrl+S) y recarga el navegador (F5 o Ctrl+R). Si usas un servidor local, verifica que esté corriendo.</div></div>
+      </div>`
   }
+};
 
-  // ─── Scroll reveal ───
-  function triggerReveal() {
-    document.querySelectorAll('.reveal').forEach(el => {
-      const section = el.closest('section');
-      if (section && section.classList.contains('active')) {
-        setTimeout(() => el.classList.add('visible'), 50);
-      }
+let activeCourse = 'html';
+let activeStep = 0;
+
+function selectCourse(course) {
+  activeCourse = course;
+  activeStep = 0;
+  document.querySelectorAll('.course-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + course).classList.add('active');
+  renderCourse();
+}
+
+function renderCourse() {
+  const c = COURSES[activeCourse];
+
+  // Sidebar nav
+  const sidebarCls = activeCourse === 'css' ? 'css-sidebar' : activeCourse === 'js' ? 'js-sidebar' : '';
+  document.getElementById('sidebar-nav').innerHTML = `
+    <span class="sidebar-module-label">Lecciones</span>
+    <ul class="sidebar-links ${sidebarCls}">
+      ${c.sidebar.map((item, i) => `
+        <li><a href="#" onclick="return scrollToLesson('${item.id}',${i})" class="${i===0?'active':''}" id="sl-${i}">
+          <span class="step-num">${i+1}</span>${item.label}
+        </a></li>`).join('')}
+    </ul>`;
+
+  // Progress
+  const barCls = activeCourse === 'css' ? 'css-bar' : activeCourse === 'js' ? 'js-bar' : '';
+  const progCls = activeCourse === 'css' ? 'css-prog' : activeCourse === 'js' ? 'js-prog' : '';
+  const pct = Math.round(((activeStep+1) / c.sidebar.length) * 100);
+  document.getElementById('prog-bar').className = 'prog-bar ' + barCls;
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-label').className = 'prog-label ' + progCls;
+  document.getElementById('prog-label').innerHTML = `Paso <strong>${activeStep+1}</strong> de ${c.sidebar.length}`;
+
+  // Content
+  document.getElementById('tutorial-area').innerHTML = `<div class="tutorial-content">${c.content}</div>`;
+
+  // Reveal
+  setTimeout(() => {
+    document.querySelectorAll('#tutorial-area .reveal').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 50);
     });
-  }
+  }, 60);
+}
 
-  // Staggered reveal on home load
-  document.querySelectorAll('#home .reveal, #home .hero-grid > *').forEach((el, i) => {
-    el.style.animationDelay = (i * 0.1) + 's';
+function scrollToLesson(id, idx) {
+  activeStep = idx;
+  // Update sidebar active
+  document.querySelectorAll('[id^="sl-"]').forEach((a, i) => a.classList.toggle('active', i === idx));
+  // Update progress
+  const c = COURSES[activeCourse];
+  const pct = Math.round(((idx+1) / c.sidebar.length) * 100);
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-label').innerHTML = `Paso <strong>${idx+1}</strong> de ${c.sidebar.length}`;
+
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return false;
+}
+
+// ─── Navegación ──────────────────────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const sec = document.getElementById(id);
+  sec.style.display = (id === 'home') ? 'flex' : 'block';
+  sec.classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  window.scrollTo({ top: 0 });
+  setTimeout(triggerReveal, 80);
+  if (id === 'forum') renderComments();
+  if (id === 'learn') renderCourse();
+  return false;
+}
+
+function triggerReveal() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const s = el.closest('section');
+    if (s && s.classList.contains('active')) setTimeout(() => el.classList.add('visible'), 50);
   });
-  setTimeout(triggerReveal, 100);
+}
+setTimeout(triggerReveal, 100);
 
-  // ─── FAQ ───
-  function toggleFaq(btn) {
-    const answer = btn.nextElementSibling;
-    const isOpen = answer.classList.contains('open');
-    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
-    document.querySelectorAll('.faq-question').forEach(b => b.classList.remove('open'));
-    if (!isOpen) {
-      answer.classList.add('open');
-      btn.classList.add('open');
-    }
+function toggleFaq(btn) {
+  const ans = btn.nextElementSibling;
+  const open = ans.classList.contains('open');
+  document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-question').forEach(b => b.classList.remove('open'));
+  if (!open) { ans.classList.add('open'); btn.classList.add('open'); }
+}
+
+const starMsgs = ['','Gracias por tu honestidad.','Seguiré mejorando.','¡Eso ayuda mucho!','¡Me alegra que te haya servido!','¡Increíble, muchas gracias! 🎉'];
+function rateStar(n) {
+  document.querySelectorAll('.star').forEach((s,i) => s.classList.toggle('lit', i < n));
+  document.getElementById('feedback-msg').textContent = starMsgs[n];
+}
+
+function sendForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+  if (!name || !email || !msg) { alert('Por favor completa nombre, correo y mensaje.'); return; }
+  document.getElementById('form-success').style.display = 'block';
+  ['f-name','f-email','f-msg','f-subject'].forEach(id => document.getElementById(id).value = '');
+  setTimeout(() => document.getElementById('form-success').style.display = 'none', 5000);
+}
+
+// ─── FORO ────────────────────────────────────────────────────────────────
+const FKEY = 'devportfolio_forum_v1';
+const LKEY = 'devportfolio_liked_v1';
+let activeTopic = 'todos';
+const AV_COLORS = [
+  ['#4F8EF7','#03122B'],['#00E5A0','#022010'],['#FFB830','#2A1500'],
+  ['#FF6B6B','#2A0505'],['#A78BFA','#160922'],['#34D399','#041A0E'],
+  ['#F472B6','#230411'],['#38BDF8','#051520']
+];
+function avColor(name) { let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))&0xFFFF; return AV_COLORS[h%AV_COLORS.length]; }
+function initials(name) { return name.trim().split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join(''); }
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function loadC() { try { return JSON.parse(localStorage.getItem(FKEY))||[]; } catch { return []; } }
+function saveC(a) { localStorage.setItem(FKEY, JSON.stringify(a)); }
+function loadLiked() { try { return JSON.parse(localStorage.getItem(LKEY))||[]; } catch { return []; } }
+function saveLiked(a) { localStorage.setItem(LKEY, JSON.stringify(a)); }
+
+function showToast(msg) {
+  const t = document.getElementById('forum-toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function setTopic(topic) {
+  activeTopic = topic;
+  document.querySelectorAll('.forum-tab').forEach(btn => {
+    const label = btn.textContent.trim();
+    btn.classList.toggle('active', (topic==='todos'&&label==='Todos')||label===topic);
+  });
+  renderComments();
+}
+
+function topicCls(t) { return {HTML:'topic-html',CSS:'topic-css',JavaScript:'topic-js',Otros:'topic-otros'}[t]||'topic-otros'; }
+
+function timeAgo(ts) {
+  const d = Math.floor((Date.now()-ts)/1000);
+  if(d<60) return 'hace un momento';
+  if(d<3600) return `hace ${Math.floor(d/60)} min`;
+  if(d<86400) return `hace ${Math.floor(d/3600)}h`;
+  if(d<604800) return `hace ${Math.floor(d/86400)} día${Math.floor(d/86400)>1?'s':''}`;
+  return new Date(ts).toLocaleDateString('es-CO',{day:'numeric',month:'short'});
+}
+
+function renderComments() {
+  const list = document.getElementById('forum-list');
+  const countEl = document.getElementById('comment-count');
+  let comments = loadC();
+  const liked = loadLiked();
+  let filtered = activeTopic==='todos' ? [...comments] : comments.filter(c=>c.topic===activeTopic);
+  const sort = document.getElementById('sort-select').value;
+  if(sort==='newest') filtered.sort((a,b)=>b.ts-a.ts);
+  else if(sort==='oldest') filtered.sort((a,b)=>a.ts-b.ts);
+  else filtered.sort((a,b)=>(b.likes||0)-(a.likes||0));
+  countEl.textContent = filtered.length;
+  if(filtered.length===0) {
+    list.innerHTML = `<div class="forum-empty"><div class="ei">💬</div><p>Aún no hay comentarios${activeTopic!=='todos'?' en este tema':''}.<br>¡Sé la primera persona en participar!</p></div>`;
+    return;
   }
+  list.innerHTML = filtered.map(c => {
+    const [bg,fg] = avColor(c.name);
+    const isLiked = liked.includes(c.id);
+    return `<div class="comment-card" id="card-${c.id}">
+      <div class="comment-top">
+        <div class="comment-avatar" style="background:${bg};color:${fg}">${initials(c.name)}</div>
+        <div class="comment-meta">
+          <div class="comment-author">${esc(c.name)}</div>
+          <div class="comment-info">
+            <span class="comment-topic ${topicCls(c.topic)}">${esc(c.topic)}</span>
+            <span class="comment-time">${timeAgo(c.ts)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="comment-body">${esc(c.msg)}</div>
+      <div class="comment-footer">
+        <button class="react-btn ${isLiked?'liked':''}" onclick="toggleLike('${c.id}')">👍 ${c.likes||0}</button>
+        <button class="delete-btn" onclick="deleteComment('${c.id}')">✕ Eliminar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
 
-  // ─── Stars ───
-  const msgs = ['', 'Gracias por tu honestidad.', 'Seguiré mejorando.', '¡Eso ayuda mucho!', '¡Me alegra que te haya servido!', '¡Increíble, muchas gracias! 🎉'];
-  function rateStar(n) {
-    const stars = document.querySelectorAll('.star');
-    stars.forEach((s, i) => s.classList.toggle('lit', i < n));
-    document.getElementById('feedback-msg').textContent = msgs[n];
-  }
+function postComment() {
+  const name = document.getElementById('f-forum-name').value.trim();
+  const msg  = document.getElementById('f-forum-msg').value.trim();
+  const topic = document.getElementById('f-forum-topic').value;
+  if(!name) { showToast('⚠ Escribe tu nombre para publicar.'); document.getElementById('f-forum-name').focus(); return; }
+  if(msg.length<5) { showToast('⚠ El mensaje es demasiado corto.'); document.getElementById('f-forum-msg').focus(); return; }
+  const comments = loadC();
+  comments.push({ id: Date.now().toString(36)+Math.random().toString(36).slice(2,5), name, msg, topic, ts: Date.now(), likes: 0 });
+  saveC(comments);
+  document.getElementById('f-forum-name').value = '';
+  document.getElementById('f-forum-msg').value = '';
+  document.getElementById('char-count').textContent = '0 / 600 caracteres';
+  const av = document.getElementById('composer-avatar');
+  av.textContent='TU'; av.style.background=''; av.style.color='';
+  if(activeTopic!=='todos'&&activeTopic!==topic) setTopic('todos');
+  else renderComments();
+  showToast('✓ ¡Comentario publicado!');
+}
 
-  // ─── Form ───
-  function sendForm() {
-    const name = document.getElementById('f-name').value.trim();
-    const email = document.getElementById('f-email').value.trim();
-    const msg = document.getElementById('f-msg').value.trim();
-    if (!name || !email || !msg) {
-      alert('Por favor completa los campos requeridos: nombre, correo y mensaje.');
-      return;
-    }
-    document.getElementById('form-success').style.display = 'block';
-    document.getElementById('f-name').value = '';
-    document.getElementById('f-email').value = '';
-    document.getElementById('f-msg').value = '';
-    document.getElementById('f-subject').value = '';
-    setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 5000);
-  }
+function toggleLike(id) {
+  const comments = loadC(); const liked = loadLiked();
+  const idx = comments.findIndex(c=>c.id===id); if(idx===-1) return;
+  const li = liked.indexOf(id);
+  if(li===-1) { comments[idx].likes=(comments[idx].likes||0)+1; liked.push(id); }
+  else { comments[idx].likes=Math.max(0,(comments[idx].likes||1)-1); liked.splice(li,1); }
+  saveC(comments); saveLiked(liked); renderComments();
+}
 
-  function scrollToStep(id) {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    return false;
-  }
+function deleteComment(id) {
+  if(!confirm('¿Eliminar este comentario?')) return;
+  saveC(loadC().filter(c=>c.id!==id)); renderComments(); showToast('Comentario eliminado.');
+}
 
-  // Apply initial reveal
-  triggerReveal();
+document.addEventListener('DOMContentLoaded', () => {
+  const msgEl = document.getElementById('f-forum-msg');
+  const nameEl = document.getElementById('f-forum-name');
+  if(msgEl) msgEl.addEventListener('input', () => { document.getElementById('char-count').textContent=`${msgEl.value.length} / 600 caracteres`; });
+  if(nameEl) nameEl.addEventListener('input', () => {
+    const av = document.getElementById('composer-avatar');
+    const n = nameEl.value.trim();
+    if(n) { const [bg,fg]=avColor(n); av.textContent=initials(n); av.style.background=bg; av.style.color=fg; }
+    else { av.textContent='TU'; av.style.background=''; av.style.color=''; }
+  });
+});
 </script>
 </body>
 </html>
